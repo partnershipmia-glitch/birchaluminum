@@ -10,7 +10,7 @@ import sowsBg from "@/assets/sows-warehouse.png.asset.json";
 
 const title = "Birch Aluminum | Secondary Aluminum Ingot & Sow — 356 / 380 Alloys";
 const description =
-  "Birch Aluminum supplies specification-grade secondary aluminum ingot and sow in 356 and 380 alloys to U.S. die casters and foundries. Chemistry-controlled, certified per heat. Product ready for shipping end of 2028.";
+  "Discuss planned 356 and 380 secondary aluminum ingot and sow supply from Alabama. Share target chemistry, monthly volume, delivery and COA requirements.";
 
 
 const alloys = [
@@ -47,38 +47,38 @@ const alloys = [
 const forms = [
   {
     name: "Ingot",
-    body: "22 lb (10 kg) each. Stacked. Strapped in bundles.",
+    body: "Planned for foundries and die casters. Include target ingot weight, bundle size and handling requirements in your inquiry; final formats are subject to technical review.",
   },
   {
     name: "Sow",
-    body: "2,000 lb (907 kg) for remelt operations with high consumption. Delivered and sold by truck.",
+    body: "Planned for higher-volume remelt operations. Share sow dimensions, furnace handling limits and monthly consumption to discuss a suitable future format.",
   },
 ];
 
 const quality = [
   {
     title: "Chemistry control",
-    body: "Spectrochemical analysis at the furnace and before casting. Chemistry corrected in the melt, not after.",
+    body: "Planned chemistry control includes spectrochemical analysis. Submit your governing alloy specification and element limits for technical review.",
   },
   {
     title: "Melt quality",
-    body: "Density index monitored by reduced pressure test. Degassing and filtration as standard practice.",
+    body: "Discuss required melt-quality tests, acceptance limits, degassing and filtration requirements during qualification. Final controls remain subject to process development.",
   },
   {
     title: "Certification",
-    body: "Certificate of Analysis issued with every shipment, reported per heat.",
+    body: "Heat-level Certificates of Analysis are planned for future supply. Include required test methods, reporting fields and acceptance criteria in your inquiry.",
   },
   {
     title: "Traceability",
-    body: "Each heat is numbered and traceable from scrap qualification through casting and loading.",
+    body: "Heat identification and shipment traceability are planned. Share lot-labeling, receiving and documentation requirements for qualification review.",
   },
 ];
 
 const logistics = [
-  { label: "Location", value: "Decatur, Alabama" },
-  { label: "Delivery", value: "Truck (FTL / LTL), export on request" },
-  { label: "Packaging", value: "Bundled, palletized or bulk" },
-  { label: "Terms", value: "Confirmed per order" },
+  { label: "Planned location", value: "Decatur, Alabama" },
+  { label: "Delivery planning", value: "Share destination and truckload requirements" },
+  { label: "Packaging review", value: "Specify bundle, pallet or bulk handling needs" },
+  { label: "Future terms", value: "Subject to alloy, monthly volume and qualification" },
 ];
 
 const TYPES = [
@@ -278,9 +278,15 @@ const Index = () => {
                 <br className="hidden sm:block" />{" "}
                 <span className="text-brand">Ingot & Sow.</span>
               </h1>
+              <p className="max-w-2xl text-primary-foreground/80 leading-relaxed">
+                Planned secondary aluminum supply in 356 and 380 alloy families for foundries,
+                die casters and remelt buyers. Birch Aluminum is in development; current production
+                and shipment availability are not confirmed. Discuss target chemistry, monthly volume
+                and delivery requirements for future supply.
+              </p>
               <div className="flex flex-col sm:flex-row gap-3 mt-8">
                 <button onClick={() => go(TYPES[0])} className="bg-brand text-primary font-bold uppercase tracking-wider text-sm px-6 py-4 hover:opacity-90 transition-opacity text-left">
-                  Request Supply Terms / Specifications
+                  Discuss Future Supply / Specifications
                   <span className="block text-[11px] normal-case tracking-normal font-medium opacity-80">For aluminum buyers</span>
                 </button>
                 <button onClick={() => go(TYPES[1])} className="border border-primary-foreground/40 text-primary-foreground font-bold uppercase tracking-wider text-sm px-6 py-4 hover:border-brand hover:text-brand transition-colors text-left">
@@ -298,7 +304,7 @@ const Index = () => {
           <div className="container mx-auto px-5 sm:px-6">
             <p className="text-minimal text-foreground !font-bold mb-4">Products</p>
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight mb-10">
-              <span className="text-brand">356 and 380 alloys.</span> Ready for shipping at the end of 2028.
+              <span className="text-brand">356 and 380 alloys.</span> Planned ingot and sow supply.
             </h2>
 
             <div className="grid sm:grid-cols-2 gap-px bg-border border border-border mb-10">
@@ -334,7 +340,9 @@ const Index = () => {
                     </tbody>
                   </table>
                   <p className="text-xs text-muted-foreground mt-4">
-                    Standard composition limits. Custom chemistry on request.
+                    Reference chemistry only, not a certified Birch product specification.
+                    Identify the exact alloy designation, governing standard and revision in your inquiry.
+                    Custom chemistry is subject to technical review and monthly volume.
                   </p>
                 </div>
               ))}
@@ -347,7 +355,7 @@ const Index = () => {
           <div className="container mx-auto px-5 sm:px-6">
             <p className="text-minimal text-foreground !font-bold mb-4">Quality Control</p>
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight mb-10">
-              Certified per heat. <span className="text-brand">Traceable end to end.</span>
+              Planned quality documentation. <span className="text-brand">Buyer qualification first.</span>
             </h2>
 
             <div className="grid sm:grid-cols-2 gap-px bg-border border border-border">
@@ -369,7 +377,7 @@ const Index = () => {
           <div className="container mx-auto px-5 sm:px-6">
             <p className="text-minimal text-foreground !font-bold mb-4">Supply & Logistics</p>
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight mb-10">
-              Produced in Alabama. <span className="text-brand">Delivered to your dock.</span>
+              Planned production in Alabama. <span className="text-brand">Discuss your delivery needs.</span>
             </h2>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
