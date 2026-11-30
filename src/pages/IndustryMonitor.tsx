@@ -17,8 +17,21 @@ const IndustryMonitor = () => {
   return (
     <div className="min-h-screen bg-secondary">
       <Helmet>
-        <title>Industry Monitor | Birch Aluminum</title>
-        <meta name="description" content="Aluminum, scrap and critical-minerals market monitor: prices, industry news, and a map of U.S. smelters and recyclers." />
+        <title>Aluminum & Scrap Market Monitor for Buyers | Birch Aluminum</title>
+        <meta name="description" content="Review aluminum and scrap market context, then prepare a future 356/380 ingot or sow inquiry with chemistry, monthly volume, delivery and COA requirements." />
+        <link rel="canonical" href="https://birchaluminum.com/industry-monitor" />
+        <meta property="og:title" content="Aluminum & Scrap Market Monitor for Buyers | Birch Aluminum" />
+        <meta property="og:description" content="Aluminum market context and a practical checklist for planned 356/380 ingot and sow supply discussions." />
+        <meta property="og:url" content="https://birchaluminum.com/industry-monitor" />
+        <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Aluminum & Scrap Market Monitor for Buyers",
+          url: "https://birchaluminum.com/industry-monitor",
+          description: "Aluminum and scrap market context for future secondary aluminum supply discussions.",
+          isPartOf: { "@type": "WebSite", name: "Birch Aluminum", url: "https://birchaluminum.com/" },
+        })}</script>
       </Helmet>
       <TopBar />
       <Navigation />
@@ -35,6 +48,30 @@ const IndustryMonitor = () => {
             {isAdmin && <Link to="/industry-monitor/admin" className="bg-brand px-3 py-1.5 font-bold uppercase tracking-wider text-primary">Enter prices</Link>}
           </div>
         </div>
+
+        <section aria-labelledby="buyer-supply-heading" className="border border-border bg-background p-5 sm:p-6">
+          <h2 id="buyer-supply-heading" className="text-xl font-bold">Planning 356 or 380 ingot / sow purchases?</h2>
+          <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+            Turn market research into a useful qualification discussion. Birch is developing planned secondary
+            aluminum supply in Decatur, Alabama; production and shipment availability are not confirmed.
+          </p>
+          <ul className="mt-3 grid list-disc gap-2 pl-5 text-sm sm:grid-cols-2">
+            <li>Alloy designation and governing specification, or custom chemistry limits.</li>
+            <li>Ingot or sow format, handling limits and monthly volume in lb/month.</li>
+            <li>Delivery destination, receiving requirements and requested timing.</li>
+            <li>Required COA fields, heat / lot traceability and qualification tests.</li>
+          </ul>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm font-bold">
+            <Link to="/#inquiry" className="underline underline-offset-4">Prepare a future-supply inquiry</Link>
+            <Link to="/#products" className="underline underline-offset-4">Review target alloys and product forms</Link>
+          </div>
+          <p className="mt-4 max-w-3xl text-xs text-muted-foreground">
+            Market indicators are not Birch prices or offers. Scrap comparisons require matching grade,
+            region, currency, units and source date. A US Midwest premium is an addition to a base price,
+            not a total aluminum price; Midwest Metals in Ontario is a separate local scrap buyer.
+            Check each source date: a page visit does not confirm a fresh quote.
+          </p>
+        </section>
 
         <FacilityMap />
 
