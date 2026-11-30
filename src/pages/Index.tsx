@@ -237,7 +237,10 @@ const Index = () => {
   );
   useEffect(() => {
     setInitialType(new URLSearchParams(search).get("type") === "scrap" ? TYPES[1] : TYPES[0]);
-    if (hash === "#inquiry") setTimeout(() => document.getElementById("inquiry")?.scrollIntoView({ behavior: "smooth" }), 50);
+    if (hash === "#inquiry" || hash === "#products") {
+      const timeout = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" }), 50);
+      return () => clearTimeout(timeout);
+    }
   }, [search, hash]);
   const go = (t: string) => {
     setInitialType(t);
