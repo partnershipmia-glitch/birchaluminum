@@ -123,6 +123,7 @@ const InquirySection = ({ initialType }: { initialType: string }) => {
     type: initialType, material: "", volume: "", region: "", contactTime: "", message: "",
   });
   const [error, setError] = useState("");
+  const [invalidField, setInvalidField] = useState("");
   const [preparedDraft, setPreparedDraft] = useState<string | null>(null);
 
   useEffect(() => setForm((f) => ({ ...f, type: initialType, material: "" })), [initialType]);
@@ -135,12 +136,22 @@ const InquirySection = ({ initialType }: { initialType: string }) => {
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [k]: e.target.value, ...(k === "type" ? { material: "" } : {}) }));
 
-  const submit = (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const showError = (field: string, message: string) => {
+      setInvalidField(field);
+      setError(message);
+      const input = e.currentTarget.elements.namedItem(field);
+      if (input instanceof HTMLElement) input.focus();
+    };
     const r = schema.safeParse({ ...form, material });
-    if (!r.success) return setError(r.error.issues[0].message);
-    if ((isBuyer || isScrap) && !form.volume.trim()) return setError("Monthly volume is required");
+    if (!r.success) {
+      const issue = r.error.issues[0];
+      return showError(String(issue.path[0]), issue.message);
+    }
+    if ((isBuyer || isScrap) && !form.volume.trim()) return showError("volume", "Monthly volume is required");
     setError("");
+    setInvalidField("");
     const draft = commercialInquiryUrl(r.data as Record<string, string>);
     setPreparedDraft(draft);
     window.open(draft, "_blank", "noopener,noreferrer");
@@ -148,6 +159,11 @@ const InquirySection = ({ initialType }: { initialType: string }) => {
 
   const inputCls =
     "w-full bg-background border-0 px-3 py-3 text-sm outline-none focus:ring-2 focus:ring-inset focus:ring-brand transition";
+  const fieldProps = (name: string) => ({
+    name,
+    "aria-invalid": invalidField === name || undefined,
+    "aria-describedby": invalidField === name ? "inquiry-error" : undefined,
+  });
   return (
     <section id="inquiry" className="section-padding bg-secondary scroll-mt-20">
       <div className="container mx-auto px-5 sm:px-6">
@@ -193,24 +209,25 @@ const InquirySection = ({ initialType }: { initialType: string }) => {
                 {TYPES.map((t) => <option key={t}>{t}</option>)}
               </select>
             </Field>
-            <Field label="Company name *"><input className={inputCls} value={form.company} onChange={set("company")} maxLength={120} /></Field>
-            <Field label="Contact name *"><input className={inputCls} value={form.name} onChange={set("name")} maxLength={100} /></Field>
-            <Field label="Email *"><input type="email" className={inputCls} value={form.email} onChange={set("email")} maxLength={255} /></Field>
-            <Field label="Phone"><input className={inputCls} value={form.phone} onChange={set("phone")} maxLength={40} /></Field>
-            <Field label="Company website"><input className={inputCls} value={form.website} onChange={set("website")} maxLength={200} placeholder="https://" /></Field>
+            <Field label="Company name *"><input {...fieldProps("company")} required autoComplete="organization" className={inputCls} value={form.company} onChange={set("company")} maxLength={120} /></Field>
+            <Field label="Contact name *"><input {...fieldProps("name")} required autoComplete="name" className={inputCls} value={form.name} onChange={set("name")} maxLength={100} /></Field>
+            <Field label="Email *"><input {...fieldProps("email")} required autoComplete="email" type="email" className={inputCls} value={form.email} onChange={set("email")} maxLength={255} /></Field>
+            <Field label="Phone"><input {...fieldProps("phone")} type="tel" autoComplete="tel" className={inputCls} value={form.phone} onChange={set("phone")} maxLength={40} /></Field>
+            <Field label="Company website"><input {...fieldProps("website")} autoComplete="url" className={inputCls} value={form.website} onChange={set("website")} maxLength={200} placeholder="https://" /></Field>
             <Field label={isScrap ? "Scrap category *" : "Material or product interest *"}>
               <select className={inputCls} value={material} onChange={set("material")}>
                 {materials.map((m) => <option key={m}>{m}</option>)}
               </select>
             </Field>
             <Field label={`Monthly volume, lb/month${isBuyer || isScrap ? " *" : ""}`}>
-              <input className={inputCls} value={form.volume} onChange={set("volume")} maxLength={60} />
+              <input {...fieldProps("volume")} required={isBuyer || isScrap} className={inputCls} value={form.volume} onChange={set("volume")} maxLength={60} placeholder="Quantity or range in lb/month" />
             </Field>
             <Field label={isScrap ? "Shipping location" : "Delivery region / location"}>
-              <input className={inputCls} value={form.region} onChange={set("region")} maxLength={120} />
+              <input {...fieldProps("region")} className={inputCls} value={form.region} onChange={set("region")} maxLength={120} placeholder="City, state / province and country" />
             </Field>
             <Field label={isBuyer ? "Specification / chemistry and requirements *" : isScrap ? "Material description, condition, current buyers *" : "Message *"} wide>
-              <textarea rows={5} className={`${inputCls} resize-y`} value={form.message} onChange={set("message")} maxLength={2000} />
+              <textarea {...fieldProps("message")} required rows={5} className={`${inputCls} resize-y`} value={form.message} onChange={set("message")} maxLength={2000} />
+              {isBuyer && <p className="px-3 pb-3 text-xs text-muted-foreground">Include exact 356 / 380 designation or custom chemistry and standard revision; ingot / sow weight and handling limits; required COA fields and heat traceability; delivery schedule and qualification needs. Do not include confidential drawings in this initial inquiry.</p>}
             </Field>
             <Field label="Best time to contact" wide>
               <input className={inputCls} value={form.contactTime} onChange={set("contactTime")} maxLength={80} />
@@ -218,7 +235,7 @@ const InquirySection = ({ initialType }: { initialType: string }) => {
             <div className="sm:col-span-2 bg-background px-3 py-3 text-xs text-muted-foreground">
               Birch Aluminum uses submitted information only to evaluate qualified commercial, supplier, and investor inquiries.
               <p className="mt-2">Opens an email draft; nothing is sent automatically. Review and send it in your email app.</p>
-              {error && <p className="mt-2 text-sm text-foreground font-bold">⚠ {error}</p>}
+              {error && <p id="inquiry-error" role="alert" className="mt-2 text-sm text-foreground font-bold">⚠ {error}</p>}
             </div>
             <button type="submit" className="sm:col-span-2 bg-brand text-primary font-bold uppercase tracking-wider text-sm py-4 hover:opacity-90 transition-opacity">
               Prepare Inquiry Email
