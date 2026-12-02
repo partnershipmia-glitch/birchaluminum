@@ -15,6 +15,7 @@ import Auth from "./pages/Auth";
 import ResetPassword from "./pages/ResetPassword";
 import IndustryMonitor from "./pages/IndustryMonitor";
 import MonitorAdmin from "./pages/MonitorAdmin";
+import AluminumCoaGuide from "./pages/AluminumCoaGuide";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +39,7 @@ const App = () => (
         <Route path="/aluminum-opportunity" element={<AluminumOpportunity />} />
         <Route path="/technology" element={<Technology />} />
         <Route path="/industry-monitor" element={<IndustryMonitor />} />
+        <Route path="/aluminum-coa-traceability" element={<AluminumCoaGuide />} />
         <Route path="/industry-monitor/admin" element={<><NoIndex /><MonitorAdmin /></>} />
         <Route path="/auth" element={<><NoIndex /><Auth /></>} />
         <Route path="/reset-password" element={<><NoIndex /><ResetPassword /></>} />

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { z } from "zod";
 import { Helmet } from "react-helmet-async";
 import TopBar from "@/components/TopBar";
@@ -389,6 +389,13 @@ const Index = () => {
                 </div>
               ))}
             </div>
+            <p className="mt-6 text-sm text-muted-foreground">
+              Preparing a purchasing specification?{" "}
+              <Link to="/aluminum-coa-traceability" className="font-bold text-foreground underline underline-offset-4">
+                Use the buyer’s COA and heat-traceability checklist
+              </Link>{" "}
+              to define documentation and receiving requirements for future ingot or sow supply.
+            </p>
           </div>
         </section>
 

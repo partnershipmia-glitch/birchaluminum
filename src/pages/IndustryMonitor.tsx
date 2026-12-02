@@ -64,6 +64,7 @@ const IndustryMonitor = () => {
           <div className="mt-4 flex flex-wrap gap-4 text-sm font-bold">
             <Link to="/#inquiry" className="underline underline-offset-4">Prepare a future-supply inquiry</Link>
             <Link to="/#products" className="underline underline-offset-4">Review target alloys and product forms</Link>
+            <Link to="/aluminum-coa-traceability" className="underline underline-offset-4">Check COA and traceability requirements</Link>
           </div>
           <p className="mt-4 max-w-3xl text-xs text-muted-foreground">
             Market indicators are not Birch prices or offers. Scrap comparisons require matching grade,
