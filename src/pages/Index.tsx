@@ -81,6 +81,25 @@ const logistics = [
   { label: "Future terms", value: "Subject to alloy, monthly volume and qualification" },
 ];
 
+const buyerQuestions = [
+  {
+    question: "Can I order 356 or 380 aluminum ingots and sows now?",
+    answer: "Birch Aluminum is in development. We welcome future-supply qualification discussions, not orders for confirmed inventory. Production availability, shipment timing, pricing and final formats are not confirmed; submitting an inquiry is not a supply commitment.",
+  },
+  {
+    question: "What should I include in a custom-alloy RFQ?",
+    answer: "Identify the exact alloy designation, governing standard and revision, plus any customer-specific chemistry limits. Include monthly consumption in lb/month, ingot or sow format, handling limits, required COA fields and qualification tests. A 356 or 380 family name alone is not a complete purchasing specification.",
+  },
+  {
+    question: "What delivery details help assess future Alabama supply?",
+    answer: "Provide the destination city, state and country; expected delivery frequency; quantity per delivery with units; unloading equipment and receiving restrictions. Identify whether you need delivered freight or buyer-arranged pickup. Routes, freight costs, packaging and delivery schedules require review; no current shipping service is implied.",
+  },
+  {
+    question: "Can Birch quote from a scrap price or a Midwest market indicator?",
+    answer: "Market indicators are context, not Birch quotations. Scrap grade, location, currency, units and source date matter; a US Midwest aluminum premium is an add-on, not a total metal price. Any future quote would require review of the alloy, volume, qualification, delivery and agreed pricing basis.",
+  },
+];
+
 const TYPES = [
   "Future aluminum supply",
   "Sell aluminum scrap",
@@ -273,6 +292,14 @@ const Index = () => {
         <meta property="og:description" content={description} />
         <meta property="og:url" content="https://birchaluminum.com/" />
         <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: buyerQuestions.map(({ question, answer }) => ({
+            "@type": "Question", name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        })}</script>
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
@@ -415,6 +442,26 @@ const Index = () => {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="buyer-faq-heading" className="section-padding bg-background border-t border-border">
+          <div className="container mx-auto px-5 sm:px-6 max-w-4xl">
+            <p className="text-minimal text-foreground !font-bold mb-4">Before you inquire</p>
+            <h2 id="buyer-faq-heading" className="text-2xl sm:text-3xl font-bold tracking-tight mb-8">Future aluminum supply: buyer questions</h2>
+            <div className="space-y-8">
+              {buyerQuestions.map(({ question, answer }) => (
+                <section key={question}>
+                  <h3 className="text-lg font-bold mb-2">{question}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{answer}</p>
+                </section>
+              ))}
+            </div>
+            <nav aria-label="Buyer qualification resources" className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-sm font-bold">
+              <Link to="/industry-monitor" className="underline underline-offset-4">Review market context</Link>
+              <Link to="/aluminum-coa-traceability" className="underline underline-offset-4">Prepare COA and traceability requirements</Link>
+              <Link to="/#inquiry" className="underline underline-offset-4">Prepare a future-supply RFQ</Link>
+            </nav>
           </div>
         </section>
 
