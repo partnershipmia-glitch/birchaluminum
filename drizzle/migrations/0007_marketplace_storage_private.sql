@@ -1,0 +1,1 @@
+drop policy if exists "marketplace listing files public read" on storage.objects;

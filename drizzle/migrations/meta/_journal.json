@@ -50,6 +50,13 @@
       "when": 1797042650944,
       "tag": "0006_marketplace_admin_claim",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797043531150,
+      "tag": "0007_marketplace_storage_private",
+      "breakpoints": true
     }
   ]
 }
