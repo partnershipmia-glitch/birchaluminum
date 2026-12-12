@@ -1,6 +1,5 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import TopBar from "@/components/TopBar";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
@@ -26,7 +25,6 @@ const AluminumCoaGuide = () => (
         publisher: { "@type": "Organization", name: "Birch Aluminum", url: "https://birchaluminum.com/" },
       })}</script>
     </Helmet>
-    <TopBar />
     <Navigation />
     <main className="container mx-auto max-w-4xl px-5 py-12 sm:px-6 sm:py-16">
       <article className="space-y-8">
@@ -67,7 +65,7 @@ const AluminumCoaGuide = () => (
           <h2 id="inquiry-guide-heading" className="text-2xl font-bold">Use this outline in a future-supply inquiry</h2>
           <p className="text-sm text-muted-foreground leading-relaxed">Alloy / standard / revision; custom limits; ingot or sow format; monthly consumption with units; delivery destination and requested timing; required COA fields; heat-labeling rules; qualification tests and receiving constraints. Reference controlled documents by title and revision in the initial email; agree a suitable channel before sharing confidential specifications.</p>
           <div className="flex flex-wrap gap-4 text-sm font-bold">
-            <Link to="/#inquiry" className="underline underline-offset-4">Prepare a future-supply inquiry</Link>
+            <Link to="/marketplace" className="underline underline-offset-4">Post a buy request in the Marketplace</Link>
             <Link to="/#products" className="underline underline-offset-4">Review planned 356/380 products</Link>
             <Link to="/industry-monitor" className="underline underline-offset-4">Explore market context</Link>
           </div>

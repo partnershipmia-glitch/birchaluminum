@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import TopBar from "@/components/TopBar";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import PriceTicker from "@/components/monitor/PriceTicker";
@@ -33,7 +32,6 @@ const IndustryMonitor = () => {
           isPartOf: { "@type": "WebSite", name: "Birch Aluminum", url: "https://birchaluminum.com/" },
         })}</script>
       </Helmet>
-      <TopBar />
       <Navigation />
       <PriceTicker />
       <main className="container mx-auto space-y-6 px-4 py-6 sm:px-6">
@@ -62,7 +60,7 @@ const IndustryMonitor = () => {
             <li>Required COA fields, heat / lot traceability and qualification tests.</li>
           </ul>
           <div className="mt-4 flex flex-wrap gap-4 text-sm font-bold">
-            <Link to="/#inquiry" className="underline underline-offset-4">Prepare a future-supply inquiry</Link>
+            <Link to="/marketplace" className="underline underline-offset-4">Post a buy request in the Marketplace</Link>
             <Link to="/#products" className="underline underline-offset-4">Review target alloys and product forms</Link>
             <Link to="/aluminum-coa-traceability" className="underline underline-offset-4">Check COA and traceability requirements</Link>
           </div>

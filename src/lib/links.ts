@@ -31,5 +31,5 @@ export const defaultEmailInquiryUrl = (gmailUrl: string) => {
 export const commercialInquiryUrl = (f: Record<string, string>) =>
   compose(
     `${f.type} - ${f.company} - Birch Aluminum`,
-    `Hello Birch Aluminum Team,\n\nInquiry type: ${f.type}\nCompany: ${f.company}\nContact: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone || "-"}\nWebsite: ${f.website || "-"}\n\nMaterial / product: ${f.material}\nMonthly volume (lb/month): ${f.volume || "-"}\nDelivery / shipping region: ${f.region || "-"}\nBest time to contact: ${f.contactTime || "-"}\n\nDetails / specification:\n${f.message}`
+    `Hello Birch Aluminum Team,\n\nInquiry type: ${f.type}\nCompany: ${f.company}\nContact: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone || "-"}\nWebsite: ${f.website || "-"}\nBest time to contact: ${f.contactTime || "-"}\n\nMessage:\n${f.message}`
   );

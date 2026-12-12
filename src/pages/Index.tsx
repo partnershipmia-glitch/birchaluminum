@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { z } from "zod";
 import { Helmet } from "react-helmet-async";
-import TopBar from "@/components/TopBar";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { commercialInquiryUrl, defaultEmailInquiryUrl } from "@/lib/links";
@@ -100,17 +99,12 @@ const buyerQuestions = [
   },
 ];
 
+// Buy requests, sell offers and supplier proposals are handled only in the Marketplace.
 const TYPES = [
-  "Future aluminum supply",
-  "Sell aluminum scrap",
   "Investor / strategic partner",
   "Equipment / technology partner",
   "Other",
 ] as const;
-
-const BUYER_MATERIALS = ["A356 ingot", "A356 sow", "A380 ingot", "A380 sow", "Secondary aluminum ingot", "Secondary aluminum sow", "Custom chemistry", "Other"];
-const SCRAP_MATERIALS = ["Aluminum wheels", "Cast aluminum scrap", "Clean aluminum scrap", "Extrusion (6063)", "Old sheet", "UBC / cans", "Zorba", "Other"];
-const GENERAL_MATERIALS = ["Not applicable", ...BUYER_MATERIALS.slice(0, 6), "Aluminum scrap", "Other"];
 
 const schema = z.object({
   company: z.string().trim().min(1, "Company is required").max(120),
@@ -136,24 +130,17 @@ const Field = ({ label, children, wide }: { label: string; children: React.React
   );
 
 
-const InquirySection = ({ initialType }: { initialType: string }) => {
+const InquirySection = () => {
   const [form, setForm] = useState({
     company: "", name: "", email: "", phone: "", website: "",
-    type: initialType, material: "", volume: "", region: "", contactTime: "", message: "",
+    type: TYPES[0] as string, material: "Not applicable", volume: "", region: "", contactTime: "", message: "",
   });
   const [error, setError] = useState("");
   const [invalidField, setInvalidField] = useState("");
   const [preparedDraft, setPreparedDraft] = useState<string | null>(null);
 
-  useEffect(() => setForm((f) => ({ ...f, type: initialType, material: "" })), [initialType]);
-
-  const isBuyer = form.type === TYPES[0];
-  const isScrap = form.type === TYPES[1];
-  const materials = isBuyer ? BUYER_MATERIALS : isScrap ? SCRAP_MATERIALS : GENERAL_MATERIALS;
-  const material = form.material || materials[0];
-
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) =>
-    setForm((f) => ({ ...f, [k]: e.target.value, ...(k === "type" ? { material: "" } : {}) }));
+    setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -163,12 +150,11 @@ const InquirySection = ({ initialType }: { initialType: string }) => {
       const input = e.currentTarget.elements.namedItem(field);
       if (input instanceof HTMLElement) input.focus();
     };
-    const r = schema.safeParse({ ...form, material });
+    const r = schema.safeParse(form);
     if (!r.success) {
       const issue = r.error.issues[0];
       return showError(String(issue.path[0]), issue.message);
     }
-    if ((isBuyer || isScrap) && !form.volume.trim()) return showError("volume", "Monthly volume is required");
     setError("");
     setInvalidField("");
     const draft = commercialInquiryUrl(r.data as Record<string, string>);
@@ -186,13 +172,14 @@ const InquirySection = ({ initialType }: { initialType: string }) => {
   return (
     <section id="inquiry" className="section-padding bg-secondary scroll-mt-20">
       <div className="container mx-auto px-5 sm:px-6">
-        <p className="text-minimal text-foreground !font-bold mb-4">Commercial Inquiry</p>
+        <p className="text-minimal text-foreground !font-bold mb-4">Contact</p>
         <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight mb-4">
-          Buyers, scrap suppliers <span className="text-brand">and partners.</span>
+          Investors <span className="text-brand">and partners.</span>
         </h2>
         <p className="text-muted-foreground max-w-2xl leading-relaxed mb-10">
-          Choose your inquiry type. For special orders, include the target chemistry; for scrap, describe
-          material, condition and available volume.
+          Buy requests, sell offers and supplier proposals are submitted only through the{" "}
+          <Link to="/marketplace" className="font-bold text-foreground underline underline-offset-4">Marketplace</Link>,
+          where every business is verified and approved. Use this form for investor, partnership and other questions.
         </p>
 
         {preparedDraft ? (
@@ -214,7 +201,7 @@ const InquirySection = ({ initialType }: { initialType: string }) => {
               </a>
             </div>
             <p className="text-sm text-muted-foreground mb-6 break-words">
-              No email app configured? Email your requirements directly to BirchFamilyLLCFL@gmail.com.
+              No email app configured? Email your message directly to BirchFamilyLLCFL@gmail.com.
               This form does not confirm production availability, pricing, or a supply commitment.
             </p>
             <button onClick={() => setPreparedDraft(null)} className="text-sm font-bold underline underline-offset-4">
@@ -233,26 +220,14 @@ const InquirySection = ({ initialType }: { initialType: string }) => {
             <Field label="Email *"><input {...fieldProps("email")} required autoComplete="email" type="email" className={inputCls} value={form.email} onChange={set("email")} maxLength={255} /></Field>
             <Field label="Phone"><input {...fieldProps("phone")} type="tel" autoComplete="tel" className={inputCls} value={form.phone} onChange={set("phone")} maxLength={40} /></Field>
             <Field label="Company website"><input {...fieldProps("website")} autoComplete="url" className={inputCls} value={form.website} onChange={set("website")} maxLength={200} placeholder="https://" /></Field>
-            <Field label={isScrap ? "Scrap category *" : "Material or product interest *"}>
-              <select className={inputCls} value={material} onChange={set("material")}>
-                {materials.map((m) => <option key={m}>{m}</option>)}
-              </select>
-            </Field>
-            <Field label={`Monthly volume, lb/month${isBuyer || isScrap ? " *" : ""}`}>
-              <input {...fieldProps("volume")} required={isBuyer || isScrap} className={inputCls} value={form.volume} onChange={set("volume")} maxLength={60} placeholder="Quantity or range in lb/month" />
-            </Field>
-            <Field label={isScrap ? "Shipping location" : "Delivery region / location"}>
-              <input {...fieldProps("region")} className={inputCls} value={form.region} onChange={set("region")} maxLength={120} placeholder="City, state / province and country" />
-            </Field>
-            <Field label={isBuyer ? "Specification / chemistry and requirements *" : isScrap ? "Material description, condition, current buyers *" : "Message *"} wide>
+            <Field label="Message *" wide>
               <textarea {...fieldProps("message")} required rows={5} className={`${inputCls} resize-y`} value={form.message} onChange={set("message")} maxLength={2000} />
-              {isBuyer && <p className="px-3 pb-3 text-xs text-muted-foreground">Include exact 356 / 380 designation or custom chemistry and standard revision; ingot / sow weight and handling limits; required COA fields and heat traceability; delivery schedule and qualification needs. Do not include confidential drawings in this initial inquiry.</p>}
             </Field>
             <Field label="Best time to contact" wide>
               <input className={inputCls} value={form.contactTime} onChange={set("contactTime")} maxLength={80} />
             </Field>
             <div className="sm:col-span-2 bg-background px-3 py-3 text-xs text-muted-foreground">
-              Birch Aluminum uses submitted information only to evaluate qualified commercial, supplier, and investor inquiries.
+              Birch Aluminum uses submitted information only to evaluate qualified investor and partnership inquiries.
               <p className="mt-2">Opens an email draft; nothing is sent automatically. Review and send it in your email app.</p>
               {error && <p id="inquiry-error" role="alert" className="mt-2 text-sm text-foreground font-bold">⚠ {error}</p>}
             </div>
@@ -268,20 +243,14 @@ const InquirySection = ({ initialType }: { initialType: string }) => {
 
 const Index = () => {
   const { search, hash } = useLocation();
-  const [initialType, setInitialType] = useState<string>(
-    new URLSearchParams(search).get("type") === "scrap" ? TYPES[1] : TYPES[0]
-  );
   useEffect(() => {
-    setInitialType(new URLSearchParams(search).get("type") === "scrap" ? TYPES[1] : TYPES[0]);
     if (hash === "#inquiry" || hash === "#products") {
       const timeout = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" }), 50);
       return () => clearTimeout(timeout);
     }
-  }, [search, hash]);
-  const go = (t: string) => {
-    setInitialType(t);
-    document.getElementById("inquiry")?.scrollIntoView({ behavior: "smooth" });
-  };
+  }, [hash]);
+  // Old supplier-proposal links now lead to the Marketplace.
+  if (new URLSearchParams(search).get("type") === "scrap") return <Navigate to="/marketplace" replace />;
   return (
     <div className="min-h-screen">
       <Helmet>
@@ -304,7 +273,6 @@ const Index = () => {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
       </Helmet>
-      <TopBar />
       <Navigation />
       <main>
         {/* Hero */}
@@ -332,14 +300,10 @@ const Index = () => {
                 and delivery requirements for future supply.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 mt-8">
-                <button onClick={() => go(TYPES[0])} className="bg-brand text-primary font-bold uppercase tracking-wider text-sm px-6 py-4 hover:opacity-90 transition-opacity text-left">
-                  Discuss Future Supply / Specifications
-                  <span className="block text-[11px] normal-case tracking-normal font-medium opacity-80">For aluminum buyers</span>
-                </button>
-                <button onClick={() => go(TYPES[1])} className="border border-primary-foreground/40 text-primary-foreground font-bold uppercase tracking-wider text-sm px-6 py-4 hover:border-brand hover:text-brand transition-colors text-left">
-                  Submit Scrap Proposal
-                  <span className="block text-[11px] normal-case tracking-normal font-medium opacity-70">For scrap suppliers</span>
-                </button>
+                <Link to="/marketplace" className="bg-brand text-primary font-bold uppercase tracking-wider text-sm px-6 py-4 hover:opacity-90 transition-opacity text-left">
+                  Buy or Sell in the Marketplace
+                  <span className="block text-[11px] normal-case tracking-normal font-medium opacity-80">Buy requests and sell offers from verified U.S. businesses</span>
+                </Link>
               </div>
 
             </div>
@@ -460,12 +424,12 @@ const Index = () => {
             <nav aria-label="Buyer qualification resources" className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-sm font-bold">
               <Link to="/industry-monitor" className="underline underline-offset-4">Review market context</Link>
               <Link to="/aluminum-coa-traceability" className="underline underline-offset-4">Prepare COA and traceability requirements</Link>
-              <Link to="/#inquiry" className="underline underline-offset-4">Prepare a future-supply RFQ</Link>
+              <Link to="/marketplace" className="underline underline-offset-4">Post a buy request in the Marketplace</Link>
             </nav>
           </div>
         </section>
 
-        <InquirySection initialType={initialType} />
+        <InquirySection />
       </main>
       <Footer />
     </div>

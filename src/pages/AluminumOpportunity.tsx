@@ -1,6 +1,5 @@
 import { Helmet } from "react-helmet-async";
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis, LabelList } from "recharts";
-import TopBar from "@/components/TopBar";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ScrapExportSankey from "@/components/ScrapExportSankey";
@@ -50,7 +49,6 @@ const AluminumOpportunity = () => (
       <meta property="og:type" content="article" />
       <meta name="twitter:card" content="summary_large_image" />
     </Helmet>
-    <TopBar />
     <Navigation />
     <main>
       <section className="bg-primary text-primary-foreground section-padding">

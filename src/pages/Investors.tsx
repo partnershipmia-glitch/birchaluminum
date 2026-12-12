@@ -1,5 +1,4 @@
 import { Helmet } from "react-helmet-async";
-import TopBar from "@/components/TopBar";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 
@@ -32,7 +31,6 @@ const Investors = () => {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
       </Helmet>
-      <TopBar />
       <Navigation />
       <main>
         <Hero />

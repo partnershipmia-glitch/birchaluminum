@@ -1,6 +1,5 @@
 import { Helmet } from "react-helmet-async";
 import { ArrowRight, Factory, MapPin, Recycle, Truck } from "lucide-react";
-import TopBar from "@/components/TopBar";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import FacilityReel from "@/components/FacilityReel";
@@ -58,7 +57,6 @@ const MarketResearch = () => (
       <meta property="og:type" content="article" />
       <meta name="twitter:card" content="summary_large_image" />
     </Helmet>
-    <TopBar />
     <Navigation />
     <main>
       <section className="bg-primary text-primary-foreground section-padding">

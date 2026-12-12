@@ -1,6 +1,5 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import TopBar from "@/components/TopBar";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { usePublicListings, type Filters } from "@/components/marketplace/useMarketplace";
@@ -28,7 +27,6 @@ const Marketplace = () => {
         <meta property="og:url" content="https://birchaluminum.com/marketplace" />
         <meta property="og:type" content="website" />
       </Helmet>
-      <TopBar />
       <Navigation />
       <header className="bg-primary text-primary-foreground">
         <div className="container mx-auto flex flex-wrap items-end justify-between gap-6 px-5 py-10 sm:px-6 sm:py-14">

@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Index from "./pages/Index";
 import Investors from "./pages/Investors";
@@ -49,6 +49,9 @@ const App = () => (
         <Route path="/marketplace/listing/:id" element={<MarketplaceListing />} />
         <Route path="/marketplace/account" element={<><NoIndex /><MarketplaceAccount /></>} />
         <Route path="/marketplace/admin" element={<><NoIndex /><MarketplaceAdmin /></>} />
+        {/* Old proposal links: everything goes through the Marketplace */}
+        <Route path="/supplier-program" element={<Navigate to="/marketplace" replace />} />
+        <Route path="/supplier-proposal" element={<Navigate to="/marketplace" replace />} />
         <Route path="/auth" element={<><NoIndex /><Auth /></>} />
         <Route path="/reset-password" element={<><NoIndex /><ResetPassword /></>} />
         <Route path="*" element={<><NoIndex /><NotFound /></>} />

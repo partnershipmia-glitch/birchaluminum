@@ -1,5 +1,4 @@
 import { Helmet } from "react-helmet-async";
-import TopBar from "@/components/TopBar";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import OpportunityHighlights from "@/components/OpportunityHighlights";
@@ -23,7 +22,6 @@ const InvestorOpportunity = () => (
       <meta name="twitter:card" content="summary_large_image" />
     </Helmet>
 
-    <TopBar />
     <Navigation />
 
     <main>

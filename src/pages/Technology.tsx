@@ -4,7 +4,6 @@ import {
   Brain, Thermometer, Gauge, Droplet, Wrench, BarChart3, Check,
 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import TopBar from "@/components/TopBar";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import siteLayout from "@/assets/tech-site-layout.png.asset.json";
@@ -70,7 +69,6 @@ const Technology = () => {
         <meta property="og:type" content="article" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
-      <TopBar />
       <Navigation />
       <main>
         {/* 1 HERO */}
