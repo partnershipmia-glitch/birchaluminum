@@ -142,64 +142,106 @@ export type Database = {
       facilities: {
         Row: {
           activity_status: string | null
+          address: string | null
+          alloys: string | null
           annual_capacity_lb: number | null
+          capabilities: string[]
           capacity: string | null
           capacity_source_url: string | null
+          categories: string[]
           city: string | null
           company: string
           completion: string | null
           created_at: string
+          email: string | null
+          epa_registry_id: string | null
+          hidden: boolean
           id: string
           kind: string
           lat: number
           linkedin: string | null
           lng: number
           name: string
+          phone: string | null
           products: string | null
+          scrap_types: string[]
+          size: string | null
+          source_urls: string[]
           state: string
           status: string
+          verification: string
+          verified_at: string | null
           website: string | null
+          zip: string | null
         }
         ComputedFields: never
         Insert: {
           activity_status?: string | null
+          address?: string | null
+          alloys?: string | null
           annual_capacity_lb?: number | null
+          capabilities?: string[]
           capacity?: string | null
           capacity_source_url?: string | null
+          categories?: string[]
           city?: string | null
           company: string
           completion?: string | null
           created_at?: string
+          email?: string | null
+          epa_registry_id?: string | null
+          hidden?: boolean
           id?: string
           kind: string
           lat: number
           linkedin?: string | null
           lng: number
           name: string
+          phone?: string | null
           products?: string | null
+          scrap_types?: string[]
+          size?: string | null
+          source_urls?: string[]
           state: string
           status: string
+          verification?: string
+          verified_at?: string | null
           website?: string | null
+          zip?: string | null
         }
         Update: {
           activity_status?: string | null
+          address?: string | null
+          alloys?: string | null
           annual_capacity_lb?: number | null
+          capabilities?: string[]
           capacity?: string | null
           capacity_source_url?: string | null
+          categories?: string[]
           city?: string | null
           company?: string
           completion?: string | null
           created_at?: string
+          email?: string | null
+          epa_registry_id?: string | null
+          hidden?: boolean
           id?: string
           kind?: string
           lat?: number
           linkedin?: string | null
           lng?: number
           name?: string
+          phone?: string | null
           products?: string | null
+          scrap_types?: string[]
+          size?: string | null
+          source_urls?: string[]
           state?: string
           status?: string
+          verification?: string
+          verified_at?: string | null
           website?: string | null
+          zip?: string | null
         }
         Relationships: []
       }

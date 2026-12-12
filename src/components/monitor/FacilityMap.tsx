@@ -1,10 +1,12 @@
 import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ComposableMap, Geographies, Geography, Marker, ZoomableGroup } from "react-simple-maps";
 import { RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import statesTopo from "us-atlas/states-10m.json";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { CATEGORIES, CATEGORY_BY_ID, matchesFilters, visibleCategories, type CategoryId } from "@/lib/facilities";
 
 type FacilityStatus = "operating" | "construction" | "idled" | "closed";
 
@@ -12,7 +14,19 @@ type Facility = {
   id: string;
   name: string;
   company: string;
-  kind: "smelter" | "recycler";
+  kind: "smelter" | "recycler" | "other";
+  categories: string[];
+  address: string | null;
+  zip: string | null;
+  phone: string | null;
+  email: string | null;
+  size: string | null;
+  scrap_types: string[];
+  capabilities: string[];
+  alloys: string | null;
+  source_urls: string[];
+  verified_at: string | null;
+  verification: string;
   status: string;
   activity_status: string | null;
   city: string | null;
@@ -50,29 +64,54 @@ const formatCapacity = (value: number) => {
 };
 
 const FacilityMap = () => {
-  const [kind, setKind] = useState<"all" | "smelter" | "recycler">("all");
-  const [status, setStatus] = useState<"all" | FacilityStatus>("all");
+  const [params, setParams] = useSearchParams();
+  const hidden = useMemo(() => (params.get("hide") ?? "").split(",").filter(Boolean), [params]);
+  const filters = { state: params.get("state") ?? "", size: params.get("size") ?? "", material: params.get("material") ?? "", capability: params.get("capability") ?? "" };
+  const status = (STATUS_OPTIONS.includes(params.get("status") as FacilityStatus) ? params.get("status") : "all") as "all" | FacilityStatus;
+  const setParam = (key: string, value: string) =>
+    setParams((prev) => { const next = new URLSearchParams(prev); value ? next.set(key, value) : next.delete(key); return next; }, { replace: true, preventScrollReset: true });
+  const setStatus = (value: string) => setParam("status", value === "all" ? "" : value);
+  const toggleCategory = (id: CategoryId) =>
+    setParam("hide", (hidden.includes(id) ? hidden.filter((h) => h !== id) : [...hidden, id]).join(","));
   const [selected, setSelected] = useState<Facility | null>(null);
   const [stateName, setStateName] = useState("United States");
   const [position, setPosition] = useState<MapPosition>(DEFAULT_POSITION);
   const { data = [] } = useQuery({
     queryKey: ["facilities"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("facilities").select("*");
-      if (error) throw error;
-      return (data ?? []).map((facility) => ({
+      const rows = [];
+      for (let from = 0; ; from += 1000) {
+        const { data, error } = await supabase.from("facilities").select("*").eq("hidden", false).order("verification").order("id").range(from, from + 999);
+        if (error) throw error;
+        rows.push(...(data ?? []));
+        if ((data ?? []).length < 1000) break;
+      }
+      return rows.map((facility) => ({
         ...facility,
         annual_capacity_lb: facility.annual_capacity_lb === null ? null : Number(facility.annual_capacity_lb),
       })) as Facility[];
     },
   });
 
-  const shown = useMemo(
+  const { state: fState, size: fSize, material: fMaterial, capability: fCapability } = filters;
+  const filtered = useMemo(
     () => data.filter((facility) =>
-      (kind === "all" || facility.kind === kind) &&
+      matchesFilters(facility, { state: fState, size: fSize, material: fMaterial, capability: fCapability }) &&
       (status === "all" || facilityStatus(facility) === status)),
-    [data, kind, status],
+    [data, fState, fSize, fMaterial, fCapability, status],
   );
+  const shown = useMemo(() => filtered.filter((facility) => visibleCategories(facility, hidden).length > 0), [filtered, hidden]);
+  const counts = useMemo(() => Object.fromEntries(CATEGORIES.map((c) => [c.id, filtered.filter((f) => f.categories.includes(c.id)).length])), [filtered]);
+  const options = useMemo(() => ({
+    states: [...new Set(data.map((f) => f.state))].sort(),
+    materials: [...new Set(data.flatMap((f) => f.scrap_types))].sort(),
+    capabilities: [...new Set(data.flatMap((f) => f.capabilities))].sort(),
+  }), [data]);
+  const colorsOf = (facility: Facility) => {
+    const ids = visibleCategories(facility, hidden);
+    return (ids.length ? ids : (facility.categories as CategoryId[])).map((id) => CATEGORY_BY_ID[id]?.color ?? "hsl(var(--foreground))");
+  };
+  const selectClass = "h-8 rounded-none border border-border bg-background px-2 text-[11px] font-bold uppercase tracking-wider";
 
   const summaries = useMemo(() => (["smelter", "recycler"] as const).map((summaryKind) => {
     const operating = shown.filter((facility) => facility.kind === summaryKind && facilityStatus(facility) === "operating");
@@ -99,14 +138,7 @@ const FacilityMap = () => {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4">
         <div>
           <h2 className="text-lg font-bold uppercase tracking-wider">U.S. Aluminum Capacity Map</h2>
-          <p className="text-xs text-muted-foreground">Use a touchpad or mouse wheel to zoom. Drag to pan and select a site for details.</p>
-        </div>
-        <div className="flex flex-wrap gap-1">
-          {(["all", "smelter", "recycler"] as const).map((value) => (
-            <Button key={value} type="button" className={chip(kind === value)} onClick={() => setKind(value)}>
-              {value === "all" ? "All facilities" : `${value}s`}
-            </Button>
-          ))}
+          <p className="text-xs text-muted-foreground">Use a touchpad or mouse wheel to zoom. Drag to pan and select a site for details. Switch categories on and off in the legend below the map.</p>
         </div>
       </div>
 
@@ -129,6 +161,26 @@ const FacilityMap = () => {
             {value === "all" ? "Any status" : statusLabel(value)}
           </Button>
         ))}
+        <div className="flex flex-wrap gap-1 sm:ml-auto">
+          <select aria-label="State" className={selectClass} value={filters.state} onChange={(e) => setParam("state", e.target.value)}>
+            <option value="">All states</option>
+            {options.states.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+          <select aria-label="Company size" className={selectClass} value={filters.size} onChange={(e) => setParam("size", e.target.value)}>
+            <option value="">Any size</option>
+            <option value="large">Large</option>
+            <option value="small">Small & independent</option>
+            <option value="unclassified">Size not classified</option>
+          </select>
+          <select aria-label="Material type" className={selectClass} value={filters.material} onChange={(e) => setParam("material", e.target.value)}>
+            <option value="">Any material</option>
+            {options.materials.map((m) => <option key={m} value={m}>{m}</option>)}
+          </select>
+          <select aria-label="Processing capability" className={selectClass} value={filters.capability} onChange={(e) => setParam("capability", e.target.value)}>
+            <option value="">Any capability</option>
+            {options.capabilities.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </div>
       </div>
 
       <div className="grid lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -161,21 +213,23 @@ const FacilityMap = () => {
                 })}
               </Geographies>
               {shown.map((facility) => {
-                const color = facility.kind === "smelter" ? "hsl(var(--brand))" : "hsl(var(--foreground))";
+                const [color, secondColor] = colorsOf(facility);
+                const light = facility.categories.includes("large_smelter") && color === CATEGORY_BY_ID.large_smelter.color;
                 const detailedStatus = facilityStatus(facility);
                 const outlined = detailedStatus !== "operating";
                 const active = selected?.id === facility.id;
-                const radius = (active ? 9 : 6.5) / Math.sqrt(position.zoom);
+                const radius = (active ? 9 : facility.verification === "verified" ? 6.5 : 4.5) / Math.sqrt(position.zoom);
                 return (
                   <Marker key={facility.id} coordinates={[facility.lng, facility.lat]} onClick={() => setSelected(facility)} style={{ default: { cursor: "pointer" }, hover: { cursor: "pointer" }, pressed: {} }}>
                     {detailedStatus === "construction" && (
                       <circle r={14 / Math.sqrt(position.zoom)} fill="none" stroke={color} strokeWidth={1.5 / position.zoom} strokeDasharray={`${3 / position.zoom} ${3 / position.zoom}`} />
                     )}
+                    {secondColor && <circle r={radius + 2.5 / Math.sqrt(position.zoom)} fill="none" stroke={secondColor} strokeWidth={1.8 / position.zoom} />}
                     <circle
                       r={radius}
                       fill={outlined ? "hsl(var(--background))" : color}
-                      stroke={facility.kind === "smelter" ? "hsl(var(--foreground))" : color}
-                      strokeWidth={(outlined ? 2.5 : 1.5) / position.zoom}
+                      stroke={light ? "hsl(var(--foreground))" : outlined ? color : "hsl(var(--background))"}
+                      strokeWidth={(outlined ? 2.5 : 1) / position.zoom}
                       opacity={detailedStatus === "closed" ? 0.45 : detailedStatus === "idled" ? 0.65 : 1}
                     />
                   </Marker>
@@ -193,30 +247,50 @@ const FacilityMap = () => {
             <Button type="button" variant="outline" size="icon" className="h-9 w-9 bg-background" onClick={() => setZoom(position.zoom / 1.5)} aria-label="Zoom out" title="Zoom out"><ZoomOut /></Button>
             <Button type="button" variant="outline" size="icon" className="h-9 w-9 bg-background" onClick={() => setPosition(DEFAULT_POSITION)} aria-label="Reset map" title="Reset map"><RotateCcw /></Button>
           </div>
-          <div className="absolute bottom-3 left-3 flex flex-wrap gap-3 bg-background/95 px-3 py-2 text-[10px] font-bold uppercase tracking-wider">
-            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border border-foreground bg-brand" />Smelter</span>
-            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full bg-foreground" />Recycler</span>
-            <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full border-2 border-dashed border-foreground" />Non-operating</span>
-          </div>
         </div>
 
-        <aside className="border-t border-border p-5 lg:border-l lg:border-t-0">
+        <aside className="min-w-0 border-t border-border p-5 lg:border-l lg:border-t-0">
           {selected ? (
             <div className="space-y-3">
               <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                {selected.kind} · {statusLabel(facilityStatus(selected))}
+                {statusLabel(facilityStatus(selected))}{selected.size ? ` · ${selected.size === "large" ? "Large" : "Small & independent"}` : ""}
               </p>
+              <ul className="flex flex-wrap gap-x-3 gap-y-1">
+                {selected.categories.map((id) => CATEGORY_BY_ID[id as CategoryId] && (
+                  <li key={id} className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider">
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-foreground" style={{ backgroundColor: CATEGORY_BY_ID[id as CategoryId].color }} />
+                    {CATEGORY_BY_ID[id as CategoryId].label}
+                  </li>
+                ))}
+              </ul>
               <h3 className="text-xl font-bold leading-tight">{selected.name}</h3>
-              <p className="text-sm text-muted-foreground">{selected.company} — {selected.city ? `${selected.city}, ` : ""}{selected.state}</p>
+              <p className="text-sm text-muted-foreground">
+                {selected.company !== selected.name ? `${selected.company} — ` : ""}{selected.address ? `${selected.address}, ` : ""}{selected.city ? `${selected.city}, ` : ""}{selected.state}{selected.zip ? ` ${selected.zip}` : ""}
+              </p>
               <dl className="space-y-2 text-sm">
                 {selected.capacity && <div><dt className="text-[11px] uppercase tracking-wider text-muted-foreground">Public capacity</dt><dd className="font-bold">{selected.capacity}</dd></div>}
                 {selected.products && <div><dt className="text-[11px] uppercase tracking-wider text-muted-foreground">Products</dt><dd className="font-bold">{selected.products}</dd></div>}
+                {selected.alloys && <div><dt className="text-[11px] uppercase tracking-wider text-muted-foreground">Alloys</dt><dd className="font-bold">{selected.alloys}</dd></div>}
+                {selected.capabilities.length > 0 && <div><dt className="text-[11px] uppercase tracking-wider text-muted-foreground">Activities</dt><dd className="font-bold">{selected.capabilities.join(" · ")}</dd></div>}
+                {selected.scrap_types.length > 0 && <div><dt className="text-[11px] uppercase tracking-wider text-muted-foreground">Scrap processed</dt><dd className="font-bold">{selected.scrap_types.join(" · ")}</dd></div>}
+                {(selected.phone || selected.email) && <div><dt className="text-[11px] uppercase tracking-wider text-muted-foreground">Contact</dt><dd className="font-bold">{[selected.phone, selected.email].filter(Boolean).join(" · ")}</dd></div>}
                 {selected.completion && <div><dt className="text-[11px] uppercase tracking-wider text-muted-foreground">Expected completion</dt><dd className="font-bold">{selected.completion}</dd></div>}
               </dl>
               <div className="flex flex-wrap gap-2 pt-2">
                 {selected.website && <Button asChild className="h-auto rounded-none bg-brand px-3 py-2 text-xs font-bold uppercase tracking-wider text-primary hover:bg-brand/90"><a href={selected.website} target="_blank" rel="noopener noreferrer">Website ↗</a></Button>}
                 {selected.linkedin && <Button asChild variant="outline" className="h-auto rounded-none border-foreground px-3 py-2 text-xs font-bold uppercase tracking-wider"><a href={selected.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></Button>}
                 {selected.capacity_source_url && <Button asChild variant="link" className="h-auto px-0 text-xs font-bold"><a href={selected.capacity_source_url} target="_blank" rel="noopener noreferrer">Capacity source ↗</a></Button>}
+              </div>
+              <div className="space-y-1 text-[11px] text-muted-foreground">
+                {selected.source_urls.length > 0 && (
+                  <p>Sources: {selected.source_urls.map((url, i) => (
+                    <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="mr-2 font-bold text-foreground underline">
+                      {url.includes("echo.epa.gov") ? "EPA record" : `Source ${i + 1}`} ↗
+                    </a>
+                  ))}</p>
+                )}
+                {selected.verified_at && <p>Last checked {new Date(`${selected.verified_at}T12:00:00`).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })}</p>}
+                {selected.verification === "registry" && <p>Listed in EPA's facility registry and inspected within the last five years. Not individually reviewed by Birch.</p>}
               </div>
               <Button type="button" variant="ghost" className="h-auto px-0 text-xs font-bold uppercase" onClick={() => setSelected(null)}>Back to site list</Button>
             </div>
@@ -227,7 +301,7 @@ const FacilityMap = () => {
                 {shown.map((facility) => (
                   <li key={facility.id}>
                     <Button type="button" variant="ghost" onClick={() => setSelected(facility)} className="h-auto w-full justify-start rounded-none px-0 py-1 text-left font-normal hover:bg-transparent hover:text-foreground">
-                      <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${facility.kind === "smelter" ? "border border-foreground bg-brand" : "bg-foreground"}`} />
+                      <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-foreground" style={{ backgroundColor: colorsOf(facility)[0] }} />
                       <span className="truncate">{facility.name}</span>
                       <span className="ml-auto text-[10px] uppercase">{facility.state}</span>
                     </Button>
@@ -238,6 +312,29 @@ const FacilityMap = () => {
             </div>
           )}
         </aside>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1 border-t border-border p-3" role="group" aria-label="Facility categories">
+        {CATEGORIES.map((category) => {
+          const on = !hidden.includes(category.id);
+          return (
+            <Button
+              key={category.id}
+              type="button"
+              variant="outline"
+              aria-pressed={on}
+              onClick={() => toggleCategory(category.id)}
+              className={`h-auto min-h-8 max-w-full whitespace-normal rounded-none px-3 py-1.5 text-left text-[11px] font-bold uppercase tracking-wider ${on ? "border-foreground" : "border-border text-muted-foreground line-through"}`}
+            >
+              <span className="h-3 w-3 shrink-0 rounded-full border border-foreground" style={{ backgroundColor: on ? category.color : "transparent" }} />
+              {category.label}
+              <span className="tabular-nums no-underline">({counts[category.id] ?? 0})</span>
+            </Button>
+          );
+        })}
+        <span className="ml-auto flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+          <span className="h-3 w-3 rounded-full border-2 border-dashed border-foreground" />Non-operating · outer ring = second category
+        </span>
       </div>
     </section>
   );

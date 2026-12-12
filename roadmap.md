@@ -7,3 +7,7 @@
 - [x] B2B Marketplace: public page + listing detail, account page, admin dashboard, nav + sitemap
 - [x] birchlimitedllc@gmail.com becomes marketplace administrator automatically on first sign-in
 - [ ] Marketplace email notifications (status + matching) — waits on an email domain being set up
+- [x] Map: six color-coded categories, interactive legend with counts, filters by state/size/material/capability, facility details
+- [x] Map database expanded from EPA's facility registry (434 sites) with a monthly automatic search
+- [x] America1 Industries shown on the map (user's choice)
+- [ ] Map: websites, phones, emails, scrap types and alloys for registry-sourced sites; more scrap yards and shredders — needs a further research pass
