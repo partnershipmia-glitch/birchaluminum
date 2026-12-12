@@ -13,8 +13,8 @@ export const useSessionUser = () => {
   }, []);
   useEffect(() => {
     if (!user) return setIsAdmin(false);
-    supabase.from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin").maybeSingle()
-      .then(({ data }) => setIsAdmin(!!data));
+    // Grants admin to accounts on the private administrator list, then reports the role.
+    supabase.rpc("mp_claim_admin").then(({ data }) => setIsAdmin(!!data));
   }, [user]);
   return { user, isAdmin };
 };
@@ -22,5 +22,5 @@ export const useSessionUser = () => {
 export const displayName = (u: User) =>
   (u.user_metadata?.full_name as string) || (u.user_metadata?.name as string) || u.email?.split("@")[0] || "Member";
 
-export const signInWithGoogle = () =>
-  lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/industry-monitor" });
+export const signInWithGoogle = (path: unknown = "/industry-monitor") =>
+  lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + (typeof path === "string" ? path : "/industry-monitor") });

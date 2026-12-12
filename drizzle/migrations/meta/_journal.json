@@ -36,6 +36,20 @@
       "when": 1797041853560,
       "tag": "0004_scrap_price_history",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797042605751,
+      "tag": "0005_b2b_marketplace",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797042650944,
+      "tag": "0006_marketplace_admin_claim",
+      "breakpoints": true
     }
   ]
 }

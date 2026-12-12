@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import logoImg from "@/assets/logo.png";
 
 const monitorLink = { label: "Industry Monitor", href: "/industry-monitor" };
+const marketLink = { label: "Marketplace", to: "/marketplace" };
 
 const sectionLinks = [
   { label: "Opportunity", href: "/aluminum-opportunity" },
@@ -38,6 +39,12 @@ const Navigation = () => {
             className="hidden md:inline-block text-minimal !font-bold text-muted-foreground hover:text-foreground transition-colors"
           >
             {monitor.label}
+          </Link>
+          <Link
+            to={marketLink.to}
+            className="hidden md:inline-block text-minimal !font-bold text-muted-foreground hover:text-foreground transition-colors"
+          >
+            {marketLink.label}
           </Link>
         </div>
 
@@ -87,7 +94,7 @@ const Navigation = () => {
       {open && (
         <div id="mobile-menu" className="md:hidden border-t border-border bg-background">
           <div className="container mx-auto px-5 py-2 flex flex-col">
-            {[monitor, ...navLinks].map((link) => (
+            {[monitor, marketLink, ...navLinks].map((link) => (
               <Link
                 key={link.label}
                 to={link.to}

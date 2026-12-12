@@ -1,0 +1,102 @@
+import { Link, useSearchParams } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import TopBar from "@/components/TopBar";
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
+import { usePublicListings, type Filters } from "@/components/marketplace/useMarketplace";
+import { ListingCard, inputCls, btnPrimary, btnOutline } from "@/components/marketplace/ui";
+import { DISCLAIMER, MATERIALS, US_STATES } from "@/lib/marketplace";
+
+const KEYS = ["type", "material", "alloy", "state", "pmin", "pmax", "qmin", "q"] as const;
+
+const Marketplace = () => {
+  const [params, setParams] = useSearchParams();
+  const f = Object.fromEntries(KEYS.map((k) => [k, params.get(k) ?? ""])) as Filters;
+  const set = (k: keyof Filters, v: string) =>
+    setParams((prev) => { const n = new URLSearchParams(prev); if (v) n.set(k, v); else n.delete(k); return n; }, { replace: true });
+  const { data, isLoading, error } = usePublicListings(f);
+  const active = KEYS.some((k) => f[k]);
+
+  return (
+    <div className="min-h-screen bg-secondary">
+      <Helmet>
+        <title>B2B Aluminum Marketplace: Scrap, Ingot & Sow | Birch Aluminum</title>
+        <meta name="description" content="Verified U.S. businesses post buy requests and sell offers for aluminum scrap, ingots and sows. Filter by material, alloy, price, quantity and state." />
+        <link rel="canonical" href="https://birchaluminum.com/marketplace" />
+        <meta property="og:title" content="B2B Aluminum Marketplace | Birch Aluminum" />
+        <meta property="og:description" content="Buy requests and sell offers for aluminum scrap, ingots and sows from verified U.S. businesses." />
+        <meta property="og:url" content="https://birchaluminum.com/marketplace" />
+        <meta property="og:type" content="website" />
+      </Helmet>
+      <TopBar />
+      <Navigation />
+      <header className="bg-primary text-primary-foreground">
+        <div className="container mx-auto flex flex-wrap items-end justify-between gap-6 px-5 py-10 sm:px-6 sm:py-14">
+          <div className="max-w-2xl">
+            <p className="text-minimal text-brand">B2B Aluminum Marketplace</p>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-5xl">Buy and sell aluminum scrap, ingot and sow.</h1>
+            <p className="mt-3 text-sm text-primary-foreground/70 sm:text-base">
+              For verified U.S. businesses only. Every business and every listing is reviewed by an administrator before it appears here.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/marketplace/account" className={btnPrimary}>Post a listing</Link>
+            <Link to="/marketplace/account" className="border border-primary-foreground/50 px-5 py-2.5 text-xs font-bold uppercase tracking-wider hover:border-brand hover:text-brand">Register your business</Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="container mx-auto space-y-6 px-4 py-6 sm:px-6">
+        <section aria-label="Filters" className="border border-border bg-background p-4">
+          <div className="mb-3 flex flex-wrap gap-1">
+            {[["", "All listings"], ["buy", "Buy requests"], ["sell", "Sell offers"]].map(([v, label]) => (
+              <button key={v} onClick={() => set("type", v)} aria-pressed={f.type === v}
+                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider ${f.type === v ? "bg-foreground text-background" : "border border-border text-muted-foreground hover:text-foreground"}`}>{label}</button>
+            ))}
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+            <input aria-label="Search" placeholder="Search" value={f.q} onChange={(e) => set("q", e.target.value)} className={inputCls} />
+            <select aria-label="Material" value={f.material} onChange={(e) => set("material", e.target.value)} className={inputCls}>
+              <option value="">All materials</option>
+              {Object.entries(MATERIALS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </select>
+            <input aria-label="Alloy" placeholder="Alloy (e.g. A356)" value={f.alloy} onChange={(e) => set("alloy", e.target.value)} className={inputCls} />
+            <select aria-label="State" value={f.state} onChange={(e) => set("state", e.target.value)} className={inputCls}>
+              <option value="">All states</option>
+              {US_STATES.map((s) => <option key={s} value={s}>{s}</option>)}
+            </select>
+            <input aria-label="Minimum price per pound" inputMode="decimal" placeholder="Min $/lb" value={f.pmin} onChange={(e) => set("pmin", e.target.value)} className={inputCls} />
+            <input aria-label="Maximum price per pound" inputMode="decimal" placeholder="Max $/lb" value={f.pmax} onChange={(e) => set("pmax", e.target.value)} className={inputCls} />
+            <input aria-label="Minimum quantity in pounds" inputMode="numeric" placeholder="Min quantity, lb" value={f.qmin} onChange={(e) => set("qmin", e.target.value)} className={inputCls} />
+          </div>
+          {active && <button onClick={() => setParams({}, { replace: true })} className="mt-3 text-xs font-bold uppercase tracking-wider underline underline-offset-4">Clear filters</button>}
+        </section>
+
+        {isLoading && <p className="py-10 text-center text-sm text-muted-foreground">Loading listings…</p>}
+        {error && <p className="py-10 text-center text-sm font-bold">Listings could not be loaded. Please try again.</p>}
+        {data && data.listings.length === 0 && (
+          <div className="border border-border bg-background p-10 text-center">
+            <p className="text-lg font-bold">{active ? "No listings match these filters." : "No listings published yet."}</p>
+            <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
+              {active ? "Try widening your search." : "Register your business to post the first buy request or sell offer."}
+            </p>
+            <Link to="/marketplace/account" className={`${btnOutline} mt-5 inline-block`}>Post a listing</Link>
+          </div>
+        )}
+        {data && data.listings.length > 0 && (
+          <>
+            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{data.listings.length} listing{data.listings.length === 1 ? "" : "s"}</p>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {data.listings.map((l) => <ListingCard key={l.id} l={l} thumb={data.thumbs.get(l.id)} />)}
+            </div>
+          </>
+        )}
+
+        <p className="border border-border bg-background p-4 text-xs text-muted-foreground"><b className="text-foreground">Disclaimer.</b> {DISCLAIMER}</p>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default Marketplace;

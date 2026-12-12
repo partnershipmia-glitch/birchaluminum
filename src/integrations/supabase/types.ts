@@ -225,6 +225,370 @@ export type Database = {
         }
         Relationships: []
       }
+      marketplace_admin_emails: {
+        Row: {
+          created_at: string
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+        }
+        Relationships: []
+      }
+      marketplace_companies: {
+        Row: {
+          address: string
+          admin_note: string | null
+          business_email: string
+          city: string
+          contact_name: string
+          created_at: string
+          id: string
+          legal_name: string
+          phone: string
+          phone_confirmed: boolean
+          registry_confirmed: boolean
+          reviewed_at: string | null
+          reviewed_by: string | null
+          state: string
+          status: string
+          updated_at: string
+          us_basis: string
+          user_id: string
+          website: string | null
+          zip: string
+        }
+        ComputedFields: never
+        Insert: {
+          address: string
+          admin_note?: string | null
+          business_email: string
+          city: string
+          contact_name: string
+          created_at?: string
+          id?: string
+          legal_name: string
+          phone: string
+          phone_confirmed?: boolean
+          registry_confirmed?: boolean
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          state: string
+          status?: string
+          updated_at?: string
+          us_basis?: string
+          user_id: string
+          website?: string | null
+          zip: string
+        }
+        Update: {
+          address?: string
+          admin_note?: string | null
+          business_email?: string
+          city?: string
+          contact_name?: string
+          created_at?: string
+          id?: string
+          legal_name?: string
+          phone?: string
+          phone_confirmed?: boolean
+          registry_confirmed?: boolean
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          state?: string
+          status?: string
+          updated_at?: string
+          us_basis?: string
+          user_id?: string
+          website?: string | null
+          zip?: string
+        }
+        Relationships: []
+      }
+      marketplace_company_files: {
+        Row: {
+          company_id: string
+          created_at: string
+          id: string
+          name: string
+          path: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_id: string
+          created_at?: string
+          id?: string
+          name: string
+          path: string
+          user_id: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          id?: string
+          name?: string
+          path?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_company_files_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_events: {
+        Row: {
+          action: string
+          actor_id: string | null
+          company_id: string | null
+          created_at: string
+          detail: NonNullable<Json>
+          entity: string
+          entity_id: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          company_id?: string | null
+          created_at?: string
+          detail?: NonNullable<Json>
+          entity: string
+          entity_id: string
+          id?: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          company_id?: string | null
+          created_at?: string
+          detail?: NonNullable<Json>
+          entity?: string
+          entity_id?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      marketplace_listing_files: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          listing_id: string
+          name: string
+          path: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: string
+          listing_id: string
+          name: string
+          path: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          listing_id?: string
+          name?: string
+          path?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_listing_files_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_listings: {
+        Row: {
+          admin_note: string | null
+          alloy: string | null
+          availability: string | null
+          city: string
+          company_id: string
+          contact_email: string
+          created_at: string
+          delivery_terms: string | null
+          expires_at: string | null
+          id: string
+          material: string
+          price_per_lb: number | null
+          published_at: string | null
+          quantity_lb: number
+          revision: number
+          specs: string | null
+          state: string
+          status: string
+          type: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          alloy?: string | null
+          availability?: string | null
+          city: string
+          company_id: string
+          contact_email: string
+          created_at?: string
+          delivery_terms?: string | null
+          expires_at?: string | null
+          id?: string
+          material: string
+          price_per_lb?: number | null
+          published_at?: string | null
+          quantity_lb: number
+          revision?: number
+          specs?: string | null
+          state: string
+          status?: string
+          type: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          alloy?: string | null
+          availability?: string | null
+          city?: string
+          company_id?: string
+          contact_email?: string
+          created_at?: string
+          delivery_terms?: string | null
+          expires_at?: string | null
+          id?: string
+          material?: string
+          price_per_lb?: number | null
+          published_at?: string | null
+          quantity_lb?: number
+          revision?: number
+          specs?: string | null
+          state?: string
+          status?: string
+          type?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_listings_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_reports: {
+        Row: {
+          created_at: string
+          id: string
+          listing_id: string
+          reason: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          listing_id: string
+          reason: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          listing_id?: string
+          reason?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_reports_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_settings: {
+        Row: {
+          id: boolean
+          listing_days: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          listing_days?: number
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          listing_days?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      marketplace_verifications: {
+        Row: {
+          checks: NonNullable<Json>
+          company_id: string
+          created_at: string
+          flags: string[]
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          checks?: NonNullable<Json>
+          company_id: string
+          created_at?: string
+          flags?: string[]
+          id?: string
+        }
+        Update: {
+          checks?: NonNullable<Json>
+          company_id?: string
+          created_at?: string
+          flags?: string[]
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_verifications_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       news_articles: {
         Row: {
           category: string | null
@@ -382,6 +746,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      mp_claim_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

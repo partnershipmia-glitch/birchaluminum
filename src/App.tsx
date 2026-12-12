@@ -16,6 +16,10 @@ import ResetPassword from "./pages/ResetPassword";
 import IndustryMonitor from "./pages/IndustryMonitor";
 import MonitorAdmin from "./pages/MonitorAdmin";
 import AluminumCoaGuide from "./pages/AluminumCoaGuide";
+import Marketplace from "./pages/Marketplace";
+import MarketplaceListing from "./pages/MarketplaceListing";
+import MarketplaceAccount from "./pages/MarketplaceAccount";
+import MarketplaceAdmin from "./pages/MarketplaceAdmin";
 
 const queryClient = new QueryClient();
 
@@ -41,6 +45,10 @@ const App = () => (
         <Route path="/industry-monitor" element={<IndustryMonitor />} />
         <Route path="/aluminum-coa-traceability" element={<AluminumCoaGuide />} />
         <Route path="/industry-monitor/admin" element={<><NoIndex /><MonitorAdmin /></>} />
+        <Route path="/marketplace" element={<Marketplace />} />
+        <Route path="/marketplace/listing/:id" element={<MarketplaceListing />} />
+        <Route path="/marketplace/account" element={<><NoIndex /><MarketplaceAccount /></>} />
+        <Route path="/marketplace/admin" element={<><NoIndex /><MarketplaceAdmin /></>} />
         <Route path="/auth" element={<><NoIndex /><Auth /></>} />
         <Route path="/reset-password" element={<><NoIndex /><ResetPassword /></>} />
         <Route path="*" element={<><NoIndex /><NotFound /></>} />
