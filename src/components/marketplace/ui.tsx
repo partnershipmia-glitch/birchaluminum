@@ -9,11 +9,13 @@ export const btnDark = "bg-foreground px-4 py-2 text-xs font-bold uppercase trac
 export const btnOutline = "border border-foreground px-4 py-2 text-xs font-bold uppercase tracking-wider hover:bg-foreground hover:text-background disabled:opacity-50";
 
 export const Field = ({ label, required, children, hint }: { label: string; required?: boolean; children: ReactNode; hint?: string }) => (
-  <label className="block">
-    <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider">{label}{required && " *"}</span>
-    {children}
-    {hint && <span className="mt-1 block text-[11px] text-muted-foreground">{hint}</span>}
-  </label>
+  <div>
+    <label className="block">
+      <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider">{label}{required && " *"}</span>
+      {children}
+    </label>
+    {hint && <p className="mt-1 text-[11px] text-muted-foreground">{hint}</p>}
+  </div>
 );
 
 export const TypeBadge = ({ type }: { type: string }) => (

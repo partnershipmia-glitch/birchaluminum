@@ -52,8 +52,8 @@ const CompanyForm = ({ user, company, onDone }: { user: User; company: Company |
         const { error } = await supabase.from("marketplace_company_files").insert(up.map((u) => ({ company_id: id!, user_id: user.id, path: u.path, name: u.name })));
         if (error) throw error;
       }
-      // Automatic checks run in the background; the result is visible to the administrator only.
-      supabase.functions.invoke("verify-company", { body: {} }).catch(() => undefined);
+      // Automatic checks; awaited so leaving the page cannot drop them. The result is visible to the administrator only.
+      await supabase.functions.invoke("verify-company", { body: {} }).catch(() => undefined);
       toast.success(company ? "Business details sent for review." : "Application submitted for review.");
       setDocs([]);
       qc.invalidateQueries({ queryKey: ["mp"] });

@@ -3,7 +3,7 @@
 - [x] Add normalized public capacities and source links to facility records
 - [x] Complete national facility research and add verified qualifying sites
 - [x] Verify map interactions and mobile layout
-- [ ] B2B Marketplace: database, storage, verification function
-- [ ] B2B Marketplace: public page + listing detail, account page, admin dashboard, nav + sitemap
-- [ ] Make birchlimitedllc@gmail.com the marketplace administrator (needs that account to exist)
+- [x] B2B Marketplace: database, storage, verification function
+- [x] B2B Marketplace: public page + listing detail, account page, admin dashboard, nav + sitemap
+- [x] birchlimitedllc@gmail.com becomes marketplace administrator automatically on first sign-in
 - [ ] Marketplace email notifications (status + matching) — waits on an email domain being set up
