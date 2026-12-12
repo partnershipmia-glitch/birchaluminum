@@ -4,14 +4,13 @@ import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import Navigation from "@/components/Navigation";
 import { supabase } from "@/integrations/supabase/client";
-import { useCommodities, usePrices, latestByCommodity, fmtPrice, timeAgo } from "@/components/monitor/useMonitorData";
+import { useCommodities, useLatestPrices, fmtPrice, timeAgo } from "@/components/monitor/useMonitorData";
 import { useSessionUser, signInWithGoogle } from "@/components/monitor/useSession";
 
 const MonitorAdmin = () => {
   const { user, isAdmin } = useSessionUser();
   const { data: commodities = [] } = useCommodities();
-  const { data: points = [] } = usePrices(30);
-  const latest = latestByCommodity(points);
+  const { data: latest = new Map() } = useLatestPrices();
   const [vals, setVals] = useState<Record<string, string>>({});
   const qc = useQueryClient();
 

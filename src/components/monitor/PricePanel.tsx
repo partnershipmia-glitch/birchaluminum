@@ -1,36 +1,43 @@
 import { useMemo, useState } from "react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
-import { useCommodities, usePrices, latestByCommodity, fmtChange, fmtPrice, timeAgo } from "./useMonitorData";
+import { useCommodities, useLatestPrices, usePriceSeries, type Latest, fmtChange, fmtPrice, timeAgo } from "./useMonitorData";
 
 const RANGES = { "1D": 1, "1W": 7, "1M": 30, "3M": 90, "1Y": 365 } as const;
 type Range = keyof typeof RANGES;
 
 const PricePanel = () => {
   const { data: commodities = [] } = useCommodities();
-  const { data: points = [] } = usePrices(400);
+  const { data: latest = new Map<string, Latest>() } = useLatestPrices();
   const [range, setRange] = useState<Range>("1M");
   const [selId, setSelId] = useState<string | null>(null);
   const sel = commodities.find((c) => c.id === selId) ?? commodities[0];
-  const latest = latestByCommodity(points);
+  const { data: points = [] } = usePriceSeries(sel?.id, RANGES[range]);
+  const series = useMemo(() => points.map((p) => ({ t: new Date(p.recorded_at).getTime(), price: p.price })), [points]);
+  const selLatest = sel ? latest.get(sel.id) : undefined;
+  const lastUpdate = useMemo(() => {
+    let max = "";
+    for (const l of latest.values()) if (l.last.recorded_at > max) max = l.last.recorded_at;
+    return max;
+  }, [latest]);
 
-  const series = useMemo(() => {
-    if (!sel) return [];
-    const since = Date.now() - RANGES[range] * 864e5;
-    return points.filter((p) => p.commodity_id === sel.id && new Date(p.recorded_at).getTime() >= since)
-      .map((p) => ({ t: new Date(p.recorded_at).getTime(), price: p.price }));
-  }, [points, sel, range]);
-
-  const first = series[0]?.price, last = series[series.length - 1]?.price;
+  const first = series[0]?.price, last = selLatest?.last.price ?? series[series.length - 1]?.price;
 
   return (
     <section className="border border-border bg-background">
       <div className="border-b border-border p-4">
         <h2 className="text-sm font-bold uppercase tracking-wider">Market Prices</h2>
+        <p className="mt-1 text-[11px] text-muted-foreground">
+          {lastUpdate ? <>Last update: <b className="text-foreground">{new Date(lastUpdate).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}</b> · refreshed daily</> : "Awaiting first update"}
+        </p>
       </div>
       {sel && (
         <div className="p-4">
           <p className="font-bold">{sel.name}</p>
-          <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{sel.unit} · {sel.basis} · {sel.source}</p>
+          <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
+            {sel.unit} · {sel.basis} ·{" "}
+            {sel.source_url ? <a href={sel.source_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">{sel.source}</a> : sel.source}
+          </p>
+          {selLatest && <p className="mt-1 text-[11px] text-muted-foreground">Latest price recorded {new Date(selLatest.last.recorded_at).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}</p>}
           <div className="mt-2 flex items-baseline gap-2">
             <span className="font-mono text-2xl font-bold">{last != null ? fmtPrice(last, sel.unit) : "—"}</span>
             {first != null && last != null && series.length > 1 && (
@@ -54,12 +61,12 @@ const PricePanel = () => {
                 </LineChart>
               </ResponsiveContainer>
             ) : (
-              <p className="flex h-full items-center justify-center text-center text-xs text-muted-foreground">Not enough entries in this range yet.</p>
+              <p className="flex h-full items-center justify-center text-center text-xs text-muted-foreground">History is building — one price is stored per day. The chart appears after the second daily update.</p>
             )}
           </div>
         </div>
       )}
-      <ul className="border-t border-border text-sm">
+      <ul className="max-h-[30rem] overflow-y-auto border-t border-border text-sm">
         {commodities.map((c) => {
           const l = latest.get(c.id);
           const diff = l?.prev ? l.last.price - l.prev.price : 0;

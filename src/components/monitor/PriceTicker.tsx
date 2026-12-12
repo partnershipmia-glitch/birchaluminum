@@ -1,9 +1,8 @@
-import { useCommodities, usePrices, latestByCommodity, fmtChange, fmtPrice, timeAgo } from "./useMonitorData";
+import { useCommodities, useLatestPrices, fmtChange, fmtPrice, timeAgo } from "./useMonitorData";
 
 const PriceTicker = () => {
   const { data: commodities = [] } = useCommodities();
-  const { data: points = [] } = usePrices(30);
-  const latest = latestByCommodity(points);
+  const { data: latest = new Map() } = useLatestPrices();
 
   const items = commodities.map((c) => {
     const l = latest.get(c.id);
@@ -37,12 +36,12 @@ const PriceTicker = () => {
   return (
     <div className="group relative overflow-hidden bg-primary">
       <style>{`@keyframes bm-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}`}</style>
-      <div className="flex w-max group-hover:[animation-play-state:paused]" style={{ animation: "bm-ticker 90s linear infinite" }}>
+      <div className="flex w-max group-hover:[animation-play-state:paused]" style={{ animation: `bm-ticker ${Math.max(90, items.length * 7)}s linear infinite` }}>
         {row("a")}
         {row("b")}
       </div>
       <p className="border-t border-primary-foreground/15 px-5 py-1.5 text-[10px] uppercase tracking-wider text-primary-foreground/50">
-        Indicative prices from public U.S. market data — delayed, not a live exchange feed. Hover to pause.
+        Scrap: Midwest Metals (Creemore, Ontario) posted yard buying prices, updated daily. Indicative, delayed — not Birch prices and not a live exchange feed. Hover to pause.
       </p>
     </div>
   );

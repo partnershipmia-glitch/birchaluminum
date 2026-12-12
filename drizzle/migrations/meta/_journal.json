@@ -29,6 +29,13 @@
       "when": 1790873674376,
       "tag": "0003_add_facility_capacity_metadata",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797041853560,
+      "tag": "0004_scrap_price_history",
+      "breakpoints": true
     }
   ]
 }

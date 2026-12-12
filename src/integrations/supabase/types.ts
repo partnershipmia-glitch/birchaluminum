@@ -107,6 +107,7 @@ export type Database = {
           name: string
           sort: number
           source: string
+          source_url: string | null
           unit: string
         }
         ComputedFields: never
@@ -120,6 +121,7 @@ export type Database = {
           name: string
           sort?: number
           source: string
+          source_url?: string | null
           unit: string
         }
         Update: {
@@ -132,6 +134,7 @@ export type Database = {
           name?: string
           sort?: number
           source?: string
+          source_url?: string | null
           unit?: string
         }
         Relationships: []
@@ -352,7 +355,24 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      commodity_latest: {
+        Row: {
+          commodity_id: string | null
+          prev_price: number | null
+          price: number | null
+          recorded_at: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "price_points_commodity_id_fkey"
+            columns: ["commodity_id"]
+            isOneToOne: false
+            referencedRelation: "commodities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       has_role: {
