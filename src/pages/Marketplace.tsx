@@ -45,6 +45,22 @@ const Marketplace = () => {
       </header>
 
       <main className="container mx-auto space-y-6 px-4 py-6 sm:px-6">
+        <section aria-labelledby="buyer-request-heading" className="border border-border bg-background p-5 sm:p-6">
+          <h2 id="buyer-request-heading" className="text-lg font-bold">Buying 356/380 ingots or sows? Make your request actionable.</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Include these details in your buy request so potential suppliers can assess fit before discussing a quotation:</p>
+          <ul className="mt-3 grid list-disc gap-2 pl-5 text-sm text-muted-foreground sm:grid-cols-2 sm:gap-x-8">
+            <li>Exact alloy designation, standard and revision; identify custom chemistry limits rather than relying on a 356/380 family name.</li>
+            <li>Ingot or sow format, acceptable piece weight and dimensions, and handling or unloading limits.</li>
+            <li>Monthly consumption and shipment quantity with units, delivery city/state and requested timing; state who arranges freight.</li>
+            <li>Required COA fields, heat/lot identification and qualification or receiving tests.</li>
+          </ul>
+          <nav aria-label="Buyer request preparation" className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-bold">
+            <Link to="/marketplace/account" className="underline underline-offset-4">Prepare a buy request</Link>
+            <Link to="/aluminum-coa-traceability" className="underline underline-offset-4">Review the COA and traceability checklist</Link>
+            <Link to="/#products" className="underline underline-offset-4">Review Birch’s planned products</Link>
+          </nav>
+          <p className="mt-4 text-xs text-muted-foreground">Birch’s own production and future supply remain in development. Marketplace listings are not confirmation of Birch inventory or a supply commitment. Keep confidential specifications out of public listings; agree a suitable channel with the counterparty first.</p>
+        </section>
         <section aria-label="Filters" className="border border-border bg-background p-4">
           <div className="mb-3 flex flex-wrap gap-1">
             {[["", "All listings"], ["buy", "Buy requests"], ["sell", "Sell offers"]].map(([v, label]) => (
