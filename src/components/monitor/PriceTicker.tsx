@@ -1,4 +1,5 @@
 import { useCommodities, useLatestPrices, fmtChange, fmtPrice, timeAgo } from "./useMonitorData";
+import { isUnverifiedMidwestPrice, MIDWEST_PRICE_NOTICE } from "@/lib/pricePublication";
 
 const PriceTicker = () => {
   const { data: commodities = [] } = useCommodities();
@@ -6,7 +7,7 @@ const PriceTicker = () => {
 
   const items = commodities.map((c) => {
     const l = latest.get(c.id);
-    if (!l) return null;
+    if (!l || isUnverifiedMidwestPrice(c)) return null;
     const diff = l.prev ? l.last.price - l.prev.price : 0;
     const pct = l.prev && l.prev.price ? (diff / l.prev.price) * 100 : 0;
     return { c, text: fmtPrice(l.last.price, c.unit), diff, pct, when: l.last.recorded_at, has: true };
@@ -26,7 +27,7 @@ const PriceTicker = () => {
           )}
           <span className="text-[10px] uppercase tracking-wider text-primary-foreground/50">
             {c.unit} · {c.basis}
-            {when ? ` · updated ${timeAgo(when)}` : ""}
+            {when ? ` · collected ${timeAgo(when)}` : ""}
           </span>
         </div>
       ))}
@@ -41,7 +42,7 @@ const PriceTicker = () => {
         {row("b")}
       </div>
       <p className="border-t border-primary-foreground/15 px-5 py-1.5 text-[10px] uppercase tracking-wider text-primary-foreground/50">
-        Scrap: Midwest Metals (Creemore, Ontario) posted yard buying prices, updated daily. Indicative, delayed — not Birch prices and not a live exchange feed. Hover to pause.
+        {MIDWEST_PRICE_NOTICE}
       </p>
     </div>
   );
