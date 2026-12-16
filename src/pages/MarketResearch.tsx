@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
-import { ArrowRight, Factory, MapPin, Recycle, Truck } from "lucide-react";
+import { Factory, MapPin, Recycle, Truck } from "lucide-react";
+import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import FacilityReel from "@/components/FacilityReel";
@@ -149,8 +150,15 @@ const MarketResearch = () => (
 
       <section className="section-padding bg-primary text-primary-foreground text-center">
         <div className="container mx-auto px-5 sm:px-6 max-w-3xl">
-          <h2 className="text-3xl sm:text-5xl font-bold mb-6">Review the current qualified-investor materials.</h2>
-          
+          <h2 className="text-3xl sm:text-5xl font-bold mb-6">Turn market research into a qualified supply discussion.</h2>
+          <p className="text-primary-foreground/75 mb-6">Evaluating future 356/380 aluminum ingots or sows for an Alabama or Southeast facility? Start with the exact alloy specification, custom chemistry limits, monthly consumption with units, delivery destination and receiving requirements. Birch’s own production and future supply remain in development; market information is not a quotation or supply commitment.</p>
+          <nav aria-label="Market research next steps" className="flex flex-wrap justify-center gap-4 text-sm font-bold">
+            <Link to="/#products" className="border border-primary-foreground/50 px-5 py-3 hover:border-brand hover:text-brand">Review planned 356/380 products</Link>
+            <Link to="/aluminum-coa-traceability" className="border border-primary-foreground/50 px-5 py-3 hover:border-brand hover:text-brand">Prepare COA and traceability requirements</Link>
+            <Link to="/marketplace/account" className="bg-brand text-primary px-5 py-3 hover:bg-brand/90">Prepare a marketplace buy request</Link>
+          </nav>
+          <p className="mt-6 text-xs text-primary-foreground/65">Marketplace businesses and listings require administrator review. Do not include confidential specifications in public listings.</p>
+          <p className="mt-6 text-sm"><Link to="/investor-opportunity" className="underline underline-offset-4 hover:text-brand">Investor? Review the development-stage project overview.</Link></p>
         </div>
       </section>
     </main>
