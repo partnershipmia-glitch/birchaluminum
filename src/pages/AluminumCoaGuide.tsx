@@ -63,9 +63,21 @@ const AluminumCoaGuide = () => (
 
         <section aria-labelledby="inquiry-guide-heading" className="border border-border bg-secondary p-6 space-y-4">
           <h2 id="inquiry-guide-heading" className="text-2xl font-bold">Use this outline in a future-supply inquiry</h2>
-          <p className="text-sm text-muted-foreground leading-relaxed">Alloy / standard / revision; custom limits; ingot or sow format; monthly consumption with units; delivery destination and requested timing; required COA fields; heat-labeling rules; qualification tests and receiving constraints. Reference controlled documents by title and revision in the initial email; agree a suitable channel before sharing confidential specifications.</p>
+          <p className="text-sm text-muted-foreground leading-relaxed">Alloy / standard / revision; custom limits; ingot or sow format; monthly consumption with units; delivery destination and requested timing; required COA fields; heat-labeling rules; qualification tests and receiving constraints.</p>
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div className="space-y-2">
+              <h3 className="font-bold">Public buy request</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">Share only non-confidential information: target alloy family, ingot or sow format, approximate monthly volume with units, delivery region and qualification needs. State that you are evaluating future supply; do not imply that Birch has accepted an order or confirmed availability.</p>
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-bold">Controlled technical review</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">Keep proprietary chemistry limits, customer drawings, controlled specifications and sensitive receiving details out of public descriptions and photos. Agree an appropriate confidential channel before sharing them. A public listing is not a substitute for technical qualification or an agreed supply contract.</p>
+            </div>
+          </div>
+          <p className="text-xs text-muted-foreground">Marketplace businesses and listings require administrator review before publication. A buy request is an expression of purchasing interest, not a Birch quotation.</p>
           <div className="flex flex-wrap gap-4 text-sm font-bold">
-            <Link to="/marketplace" className="underline underline-offset-4">Post a buy request in the Marketplace</Link>
+            <Link to="/marketplace/account" className="underline underline-offset-4">Prepare a marketplace buy request</Link>
+            <Link to="/marketplace" className="underline underline-offset-4">Browse the Marketplace</Link>
             <Link to="/#products" className="underline underline-offset-4">Review planned 356/380 products</Link>
             <Link to="/industry-monitor" className="underline underline-offset-4">Explore market context</Link>
           </div>
