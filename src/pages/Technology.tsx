@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import {
   Brain, Thermometer, Gauge, Droplet, Wrench, BarChart3, Check,
 } from "lucide-react";
@@ -61,12 +62,21 @@ const Technology = () => {
   return (
     <div className="min-h-screen">
       <Helmet>
-        <title>Technology & Automation | Birch Aluminum</title>
-        <meta name="description" content="How Birch Aluminum combines proven secondary aluminum production with automation, AI-assisted process control and modern emissions systems." />
+        <title>Planned Aluminum Ingot Production & Quality | Birch Aluminum</title>
+        <meta name="description" content="Explore Birch Aluminum’s planned secondary aluminum process and discuss 356/380 ingot or sow specifications, COA requirements and future supply qualification." />
         <link rel="canonical" href="https://birchaluminum.com/technology" />
-        <meta property="og:title" content="Technology & Automation | Birch Aluminum" />
-        <meta property="og:description" content="AI-assisted, automated secondary aluminum production designed for scale." />
-        <meta property="og:type" content="article" />
+        <meta property="og:title" content="Planned Aluminum Ingot Production & Quality | Birch Aluminum" />
+        <meta property="og:description" content="Planned secondary aluminum processing, chemistry control and traceability: a starting point for future 356/380 ingot and sow buyer qualification." />
+        <meta property="og:url" content="https://birchaluminum.com/technology" />
+        <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Planned Aluminum Ingot Production & Quality",
+          url: "https://birchaluminum.com/technology",
+          description: "Birch Aluminum’s planned secondary aluminum process and future buyer qualification requirements.",
+          isPartOf: { "@type": "WebSite", name: "Birch Aluminum", url: "https://birchaluminum.com/" },
+        })}</script>
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
       <Navigation />
@@ -94,8 +104,9 @@ const Technology = () => {
               ))}
             </div>
             <p className="text-sm text-primary-foreground/70 max-w-3xl">
-              Birch Aluminum combines proven metallurgical processes with modern automation across the production chain.
+              Birch Aluminum is developing a secondary aluminum project. The process concepts below describe planned capabilities, not installed equipment, operating production, verified performance or regulatory approval. Final configuration and product availability remain subject to engineering, permitting and qualification.
             </p>
+            <a href="#buyer-qualification" className="mt-6 inline-block font-bold text-brand underline underline-offset-4">Buying 356/380 ingots or sows? Start with qualification requirements</a>
           </div>
         </section>
 
@@ -231,9 +242,24 @@ const Technology = () => {
             </div>
           </div>
         </section>
-
-
-
+        <section id="buyer-qualification" aria-labelledby="buyer-qualification-heading" className="section-padding bg-secondary scroll-mt-20">
+          <div className="container mx-auto px-5 sm:px-6 max-w-7xl space-y-6">
+            <h2 id="buyer-qualification-heading" className="text-3xl sm:text-5xl font-bold tracking-tight">QUALIFY FUTURE 356/380 INGOT OR SOW SUPPLY</h2>
+            <p className="max-w-3xl text-muted-foreground">Process diagrams are not product approval. For automotive alloy or custom-chemistry discussions, define your purchasing requirements before evaluating future supply from the planned Alabama project.</p>
+            <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+              <li>Exact alloy designation, governing standard and revision, and any customer-specific chemistry limits.</li>
+              <li>Ingot or sow format, handling constraints and monthly consumption with units.</li>
+              <li>Required COA fields, heat or lot identification, qualification tests and receiving criteria.</li>
+              <li>Delivery destination, requested timing and unloading constraints for logistics review.</li>
+            </ul>
+            <div className="flex flex-wrap gap-5 font-bold">
+              <Link to="/aluminum-coa-traceability" className="underline underline-offset-4">Read the COA & traceability checklist</Link>
+              <Link to="/#products" className="underline underline-offset-4">Review planned ingots & sows</Link>
+              <Link to="/marketplace/account" className="underline underline-offset-4">Prepare a future-supply buy request</Link>
+            </div>
+            <p className="max-w-3xl text-sm text-muted-foreground">Use only non-confidential details in public marketplace listings. Agree a controlled channel before sharing proprietary specifications. Listings require administrator approval; a buy request is not a Birch quotation, production commitment or confirmed delivery date.</p>
+          </div>
+        </section>
       </main>
       <Footer />
 
