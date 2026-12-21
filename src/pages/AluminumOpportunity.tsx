@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis, LabelList } from "recharts";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -42,10 +43,11 @@ const AluminumOpportunity = () => (
   <div className="min-h-screen">
     <Helmet>
       <title>The Aluminum Opportunity | Birch Aluminum</title>
-      <meta name="description" content="Why U.S. scrap-to-alloy capacity matters: aluminum demand, scrap exports, recycling benchmarks and how Birch converts domestic scrap into 356 and 380 alloys." />
+      <meta name="description" content="Explore U.S. aluminum scrap and secondary alloy market context, then review Birch's planned 356/380 ingot and sow products and future-supply qualification." />
       <link rel="canonical" href="https://birchaluminum.com/aluminum-opportunity" />
       <meta property="og:title" content="The Aluminum Opportunity | Birch Aluminum" />
-      <meta property="og:description" content="U.S. aluminum demand, scrap exports and the case for domestic secondary alloy capacity." />
+      <meta property="og:description" content="U.S. aluminum market context and Birch's planned 356/380 ingot and sow supply. Review target products and buyer qualification requirements." />
+      <meta property="og:url" content="https://birchaluminum.com/aluminum-opportunity" />
       <meta property="og:type" content="article" />
       <meta name="twitter:card" content="summary_large_image" />
     </Helmet>
@@ -56,6 +58,16 @@ const AluminumOpportunity = () => (
           <p className="text-minimal text-brand mb-5">The Aluminum Opportunity</p>
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1] mb-4">AMERICA HAS THE ALUMINUM.</h1>
           <p className="text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight text-brand">IT NEEDS THE CAPACITY TO PROCESS IT.</p>
+          <p className="mt-6 max-w-3xl text-primary-foreground/80">
+            Evaluating future 356 or 380 ingot and sow supply? Birch is in development.
+            Review planned products and COA requirements before preparing a buyer request;
+            this market overview is not a quotation or confirmation of available production.
+          </p>
+          <nav aria-label="Buyer qualification resources" className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
+            <Link to="/#products" className="text-brand underline underline-offset-4 hover:text-primary-foreground">Review planned 356/380 products</Link>
+            <Link to="/aluminum-coa-traceability" className="text-brand underline underline-offset-4 hover:text-primary-foreground">Check COA and traceability requirements</Link>
+            <Link to="/marketplace/account" className="text-brand underline underline-offset-4 hover:text-primary-foreground">Prepare a future-supply buy request</Link>
+          </nav>
 
         </div>
       </section>
