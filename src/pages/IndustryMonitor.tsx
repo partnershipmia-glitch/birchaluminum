@@ -59,8 +59,15 @@ const IndustryMonitor = () => {
             <li>Delivery destination, receiving requirements and requested timing.</li>
             <li>Required COA fields, heat / lot traceability and qualification tests.</li>
           </ul>
+          <p className="mt-3 max-w-3xl text-sm text-muted-foreground">
+            For a public buy request, share only non-confidential alloy, format, approximate volume and
+            delivery-region needs. Keep proprietary chemistry limits, drawings and controlled specifications
+            out of listing descriptions and photos; agree a confidential channel for technical review first.
+            Businesses and listings require administrator approval before publication. A request is not a
+            Birch quotation or supply commitment.
+          </p>
           <div className="mt-4 flex flex-wrap gap-4 text-sm font-bold">
-            <Link to="/marketplace" className="underline underline-offset-4">Post a buy request in the Marketplace</Link>
+            <Link to="/marketplace/account" className="underline underline-offset-4">Prepare a future-supply buy request</Link>
             <Link to="/#products" className="underline underline-offset-4">Review target alloys and product forms</Link>
             <Link to="/aluminum-coa-traceability" className="underline underline-offset-4">Check COA and traceability requirements</Link>
           </div>
