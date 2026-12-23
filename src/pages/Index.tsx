@@ -335,6 +335,7 @@ const Index = () => {
                   </h3>
                   <p className="text-sm text-muted-foreground mb-5">{a.note}</p>
                   <table className="w-full text-sm">
+                    <caption className="sr-only">Alloy {a.name} reference chemistry, percent; not a certified Birch product specification.</caption>
                     <thead>
                       <tr className="border-b border-border text-left">
                         <th className="py-2 pr-4 font-semibold uppercase tracking-wider text-xs text-muted-foreground">{a.rowHeader}</th>
@@ -357,6 +358,19 @@ const Index = () => {
                   </p>
                 </div>
               ))}
+            </div>
+            <div aria-labelledby="product-request-heading" className="mt-8 border border-border p-6 sm:p-8">
+              <h3 id="product-request-heading" className="text-lg font-bold">Ready to discuss future 356/380 ingot or sow supply?</h3>
+              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                Prepare a non-confidential buy request with your alloy standard, monthly volume and units,
+                ingot or sow handling limits, delivery destination and qualification needs. Business and listing
+                approval are required before publication. Keep proprietary chemistry and drawings out of public listings.
+              </p>
+              <nav aria-label="Planned product next steps" className="mt-5 flex flex-wrap gap-x-6 gap-y-4 text-sm font-bold">
+                <Link to="/marketplace/account" className="underline underline-offset-4">Prepare a future-supply buy request</Link>
+                <Link to="/aluminum-coa-traceability" className="underline underline-offset-4">Check COA and traceability requirements</Link>
+              </nav>
+              <p className="mt-4 text-xs text-muted-foreground">A Marketplace request is not a Birch quotation, confirmed inventory or a supply commitment.</p>
             </div>
           </div>
         </section>
