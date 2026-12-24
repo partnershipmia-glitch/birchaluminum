@@ -69,19 +69,40 @@ const Marketplace = () => {
             ))}
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
-            <input aria-label="Search" placeholder="Search" value={f.q} onChange={(e) => set("q", e.target.value)} className={inputCls} />
-            <select aria-label="Material" value={f.material} onChange={(e) => set("material", e.target.value)} className={inputCls}>
-              <option value="">All materials</option>
-              {Object.entries(MATERIALS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-            </select>
-            <input aria-label="Alloy" placeholder="Alloy (e.g. A356)" value={f.alloy} onChange={(e) => set("alloy", e.target.value)} className={inputCls} />
-            <select aria-label="State" value={f.state} onChange={(e) => set("state", e.target.value)} className={inputCls}>
-              <option value="">All states</option>
-              {US_STATES.map((s) => <option key={s} value={s}>{s}</option>)}
-            </select>
-            <input aria-label="Minimum price per pound" inputMode="decimal" placeholder="Min $/lb" value={f.pmin} onChange={(e) => set("pmin", e.target.value)} className={inputCls} />
-            <input aria-label="Maximum price per pound" inputMode="decimal" placeholder="Max $/lb" value={f.pmax} onChange={(e) => set("pmax", e.target.value)} className={inputCls} />
-            <input aria-label="Minimum quantity in pounds" inputMode="numeric" placeholder="Min quantity, lb" value={f.qmin} onChange={(e) => set("qmin", e.target.value)} className={inputCls} />
+            <label className="min-w-0 space-y-1 text-xs font-medium">
+              <span>Search listings</span>
+              <input placeholder="Keywords" value={f.q} onChange={(e) => set("q", e.target.value)} className={inputCls} />
+            </label>
+            <label className="min-w-0 space-y-1 text-xs font-medium">
+              <span>Material</span>
+              <select value={f.material} onChange={(e) => set("material", e.target.value)} className={inputCls}>
+                <option value="">All materials</option>
+                {Object.entries(MATERIALS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              </select>
+            </label>
+            <label className="min-w-0 space-y-1 text-xs font-medium">
+              <span>Alloy</span>
+              <input placeholder="e.g. A356" value={f.alloy} onChange={(e) => set("alloy", e.target.value)} className={inputCls} />
+            </label>
+            <label className="min-w-0 space-y-1 text-xs font-medium">
+              <span>State</span>
+              <select value={f.state} onChange={(e) => set("state", e.target.value)} className={inputCls}>
+                <option value="">All states</option>
+                {US_STATES.map((s) => <option key={s} value={s}>{s}</option>)}
+              </select>
+            </label>
+            <label className="min-w-0 space-y-1 text-xs font-medium">
+              <span>Minimum price, $/lb</span>
+              <input inputMode="decimal" placeholder="No minimum" value={f.pmin} onChange={(e) => set("pmin", e.target.value)} className={inputCls} />
+            </label>
+            <label className="min-w-0 space-y-1 text-xs font-medium">
+              <span>Maximum price, $/lb</span>
+              <input inputMode="decimal" placeholder="No maximum" value={f.pmax} onChange={(e) => set("pmax", e.target.value)} className={inputCls} />
+            </label>
+            <label className="min-w-0 space-y-1 text-xs font-medium">
+              <span>Minimum quantity, lb</span>
+              <input inputMode="numeric" placeholder="No minimum" value={f.qmin} onChange={(e) => set("qmin", e.target.value)} className={inputCls} />
+            </label>
           </div>
           {active && <button onClick={() => setParams({}, { replace: true })} className="mt-3 text-xs font-bold uppercase tracking-wider underline underline-offset-4">Clear filters</button>}
         </section>
