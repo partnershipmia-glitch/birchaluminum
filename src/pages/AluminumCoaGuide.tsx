@@ -59,6 +59,13 @@ const AluminumCoaGuide = () => (
         <section aria-labelledby="receiving-heading" className="space-y-3">
           <h2 id="receiving-heading" className="text-2xl font-bold">4. Agree the receiving and exception process</h2>
           <p className="text-muted-foreground leading-relaxed">Include your delivery destination, furnace handling limits, packaging needs and document-delivery timing. Describe incoming inspection, who reviews discrepancies and when material is held for clarification. Agree how missing labels, incomplete reports or disputed test results should be handled before a shipment is accepted.</p>
+          <h3 className="pt-2 text-lg font-bold">Ingot or sow? Include a receiving brief with your RFQ</h3>
+          <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+            <li>State acceptable piece weight and dimensions, bundle or pallet limits, and the handling equipment and furnace opening constraints your team has approved.</li>
+            <li>Separate monthly consumption from the requested weight per delivery. Include units, delivery city/state or ZIP code, unloading arrangements and appointment requirements.</li>
+            <li>Identify who would arrange freight and which delivery terms need agreement. For an Alabama delivery, name the actual receiving location rather than assuming a statewide freight basis.</li>
+          </ul>
+          <p className="text-sm text-muted-foreground">These are buyer requirements for a future-supply discussion, not confirmation that Birch can provide a particular format, freight service or delivery date. Confirm technical fit and logistics before treating an inquiry as an order.</p>
         </section>
 
         <section aria-labelledby="inquiry-guide-heading" className="border border-border bg-secondary p-6 space-y-4">
