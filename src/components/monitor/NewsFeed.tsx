@@ -40,7 +40,7 @@ const NewsFeed = ({ category }: { category: string }) => {
   });
 
   return (
-    <section className="border border-border bg-background">
+    <section className="min-w-0 break-words border border-border bg-background">
       <div className="flex items-center justify-between border-b border-border p-4">
         <h2 className="text-sm font-bold uppercase tracking-wider">Industry News</h2>
         <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Source publication dates below</span>
