@@ -13,7 +13,7 @@ const Marketplace = () => {
   const f = Object.fromEntries(KEYS.map((k) => [k, params.get(k) ?? ""])) as Filters;
   const set = (k: keyof Filters, v: string) =>
     setParams((prev) => { const n = new URLSearchParams(prev); if (v) n.set(k, v); else n.delete(k); return n; }, { replace: true });
-  const { data, isLoading, error } = usePublicListings(f);
+  const { data, isLoading, isFetching, error, refetch } = usePublicListings(f);
   const active = KEYS.some((k) => f[k]);
 
   return (
@@ -107,15 +107,26 @@ const Marketplace = () => {
           {active && <button onClick={() => setParams({}, { replace: true })} className="mt-3 text-xs font-bold uppercase tracking-wider underline underline-offset-4">Clear filters</button>}
         </section>
 
-        {isLoading && <p className="py-10 text-center text-sm text-muted-foreground">Loading listings…</p>}
-        {error && <p className="py-10 text-center text-sm font-bold">Listings could not be loaded. Please try again.</p>}
-        {data && data.listings.length === 0 && (
+        {isLoading && <p role="status" className="py-10 text-center text-sm text-muted-foreground">Loading listings…</p>}
+        {error && (
+          <section aria-labelledby="listing-error-heading" className="border border-border bg-background p-6 text-center" aria-busy={isFetching}>
+            <h2 id="listing-error-heading" className="text-lg font-bold">Listings could not be loaded.</h2>
+            <p role="status" className="mt-2 text-sm text-muted-foreground">{isFetching ? "Retrying listings…" : "Availability could not be checked. This does not mean there are no listings."}</p>
+            <button type="button" onClick={() => void refetch()} disabled={isFetching} className={`${btnOutline} mt-4 disabled:cursor-wait disabled:opacity-50`}>Try loading listings again</button>
+            <p className="mt-4 text-sm text-muted-foreground">While you wait, <Link to="/aluminum-coa-traceability" className="font-bold underline underline-offset-4">prepare your alloy, volume and COA requirements</Link>.</p>
+          </section>
+        )}
+        {!error && data && data.listings.length === 0 && (
           <div className="border border-border bg-background p-10 text-center">
             <p className="text-lg font-bold">{active ? "No listings match these filters." : "No listings published yet."}</p>
             <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
               {active ? "Try widening your search." : "Register your business to post the first buy request or sell offer."}
             </p>
-            <Link to="/marketplace/account" className={`${btnOutline} mt-5 inline-block`}>Post a listing</Link>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              {active && <button type="button" onClick={() => setParams({}, { replace: true })} className={btnOutline}>Show all listings</button>}
+              <Link to="/marketplace/account" className={btnOutline}>Prepare a buy request or sell offer</Link>
+            </div>
+            <p className="mt-4 text-xs text-muted-foreground">Businesses and listings require administrator approval before publication. A request does not confirm Birch inventory or future supply.</p>
           </div>
         )}
         {data && data.listings.length > 0 && (
