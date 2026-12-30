@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { cloneElement, isValidElement, useId, type ReactElement, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { BadgeCheck } from "lucide-react";
 import { MATERIALS, TYPES, fmtDate, fmtPricePerLb, fmtQty, type Listing } from "@/lib/marketplace";
@@ -8,15 +8,27 @@ export const btnPrimary = "bg-brand px-5 py-2.5 text-xs font-bold uppercase trac
 export const btnDark = "bg-foreground px-4 py-2 text-xs font-bold uppercase tracking-wider text-background hover:opacity-90 disabled:opacity-50";
 export const btnOutline = "border border-foreground px-4 py-2 text-xs font-bold uppercase tracking-wider hover:bg-foreground hover:text-background disabled:opacity-50";
 
-export const Field = ({ label, required, children, hint }: { label: string; required?: boolean; children: ReactNode; hint?: string }) => (
-  <div>
-    <label className="block">
-      <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider">{label}{required && " *"}</span>
-      {children}
-    </label>
-    {hint && <p className="mt-1 text-[11px] text-muted-foreground">{hint}</p>}
-  </div>
-);
+export const Field = ({ label, required, children, hint }: { label: string; required?: boolean; children: ReactNode; hint?: string }) => {
+  const hintId = `${useId()}-hint`;
+  // Only decorate a direct native control; grouped/custom children retain their own semantics.
+  const control = isValidElement(children) && ["input", "select", "textarea"].includes(String(children.type))
+    ? children as ReactElement<{ "aria-describedby"?: string; "aria-required"?: boolean | "true" | "false"; required?: boolean }>
+    : null;
+  const describedBy = [control?.props["aria-describedby"], hint ? hintId : undefined].filter(Boolean).join(" ");
+
+  return (
+    <div>
+      <label className="block">
+        <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider">{label}{required && <span aria-hidden="true"> *</span>}</span>
+        {control ? cloneElement(control, {
+          "aria-describedby": describedBy || undefined,
+          "aria-required": control.props["aria-required"] ?? (required || control.props.required ? true : undefined),
+        }) : children}
+      </label>
+      {hint && <p id={hintId} className="mt-1 text-[11px] text-muted-foreground">{hint}</p>}
+    </div>
+  );
+};
 
 export const TypeBadge = ({ type }: { type: string }) => (
   <span className={`px-2 py-1 text-[10px] font-bold uppercase tracking-wider ${type === "sell" ? "bg-brand text-primary" : "bg-foreground text-background"}`}>
