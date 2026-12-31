@@ -75,6 +75,17 @@ const MarketplaceAccount = () => {
               <button onClick={() => signInWithGoogle("/marketplace/account")} className={btnPrimary}>Sign in with Google</button>
               <Link to="/auth?next=/marketplace/account" className={btnOutline}>Sign in with email</Link>
             </div>
+            <div className="mt-6 space-y-3 border-t border-border pt-5" aria-labelledby="buyer-preparation-heading">
+              <h3 id="buyer-preparation-heading" className="font-bold">Preparing a 356/380 ingot or sow buy request?</h3>
+              <p className="text-sm text-muted-foreground">You can review the requirements before creating an account. For a useful, non-confidential request, prepare:</p>
+              <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+                <li>Target alloy family and ingot or sow format; note whether custom chemistry needs a separate technical review.</li>
+                <li>Monthly consumption and quantity per delivery, each with units, plus delivery region and requested timing.</li>
+                <li>COA, heat identification and receiving requirements; keep proprietary specifications out of public listings and photos.</li>
+              </ul>
+              <Link to="/aluminum-coa-traceability" className="inline-block text-sm font-bold underline underline-offset-4">Read the buyer COA and receiving checklist</Link>
+              <p className="text-xs text-muted-foreground">Business approval comes before listing submission; each listing also needs administrator approval before publication. Birch is in development. A buy request does not confirm Birch production, availability, pricing or delivery.</p>
+            </div>
           </section>
         )}
 
