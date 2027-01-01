@@ -21,7 +21,7 @@ const MarketplaceListing = () => {
   const { id } = useParams();
   const valid = !!id && UUID.test(id);
   const { user } = useSessionUser();
-  const { data: l, isLoading } = useListing(valid ? id : undefined);
+  const { data: l, isLoading, isFetching, error, refetch } = useListing(valid ? id : undefined);
   const { data: files = [] } = useListingFiles(l?.id);
   const [reporting, setReporting] = useState(false);
   const [reason, setReason] = useState("");
@@ -51,13 +51,26 @@ const MarketplaceListing = () => {
       <Navigation />
       <main className="container mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <Link to="/marketplace" className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground">← Marketplace</Link>
-        {isLoading && <p className="py-16 text-center text-sm text-muted-foreground">Loading…</p>}
-        {!isLoading && !l && (
-          <div className="mt-6 border border-border bg-background p-10 text-center">
-            <h1 className="text-2xl font-bold">Listing not available</h1>
+        {isLoading && <p role="status" className="py-16 text-center text-sm text-muted-foreground">Loading listing…</p>}
+        {!l && error && (
+          <section aria-labelledby="listing-load-error-heading" aria-busy={isFetching} className="mt-6 border border-border bg-background p-6 text-center sm:p-10">
+            <h1 id="listing-load-error-heading" className="text-2xl font-bold">Listing could not be loaded</h1>
+            <p role="status" className="mt-2 text-sm text-muted-foreground">{isFetching ? "Retrying listing…" : "Availability could not be checked. A connection error does not mean this listing has expired or closed."}</p>
+            <button type="button" onClick={() => void refetch()} disabled={isFetching} className={`${btnOutline} mt-5 disabled:cursor-wait disabled:opacity-50`}>Try loading this listing again</button>
+            <p className="mt-4 text-sm text-muted-foreground">While you wait, <Link to="/aluminum-coa-traceability" className="font-bold underline underline-offset-4">review alloy, volume and COA requirements</Link> for your next supply discussion.</p>
+          </section>
+        )}
+        {!isLoading && !error && !l && (
+          <section aria-labelledby="listing-unavailable-heading" className="mt-6 border border-border bg-background p-6 text-center sm:p-10">
+            <h1 id="listing-unavailable-heading" className="text-2xl font-bold">Listing not available</h1>
             <p className="mt-2 text-sm text-muted-foreground">It may have expired, been closed, or is still awaiting approval.</p>
-            <Link to="/marketplace" className={`${btnOutline} mt-5 inline-block`}>Browse listings</Link>
-          </div>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <Link to="/marketplace" className={btnOutline}>Browse listings</Link>
+              <Link to="/marketplace/account" className={btnOutline}>Prepare a buy request</Link>
+            </div>
+            <p className="mt-4 text-sm text-muted-foreground"><Link to="/aluminum-coa-traceability" className="font-bold underline underline-offset-4">Use the buyer qualification checklist</Link> to prepare future 356/380 ingot or sow requirements.</p>
+            <p className="mt-3 text-xs text-muted-foreground">Businesses and listings require administrator approval before publication. A buy request does not confirm Birch production, inventory or a supply commitment.</p>
+          </section>
         )}
         {l && (
           <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_340px]">
